@@ -72,7 +72,7 @@ export function PerformanceDashboardKpiCard({
             <ModusWcIcon name="check_circle" size="sm" decorative />
           </span>
         ) : (
-          <TagBadge label={badgeLabel ?? ''} color={badgeColor} />
+          <TagBadge label={badgeLabel ?? ''} color={badgeColor} pill />
         )}
       </div>
 

@@ -108,8 +108,13 @@ type ModusBadgeElement = HTMLElement & {
   customClass?: string
 }
 
-function applyStatusBadgeStyle(badge: ModusBadgeElement, color: StatusBadgeSemanticColor, label: string) {
-  const customClass = statusBadgeCustomClass(color)
+function applyStatusBadgeStyle(
+  badge: ModusBadgeElement,
+  color: StatusBadgeSemanticColor,
+  label: string,
+  pill = false,
+) {
+  const customClass = statusBadgeCustomClass(color, pill)
   badge.variant = 'outlined'
   badge.color = color
   badge.size = 'sm'
@@ -123,7 +128,7 @@ function applyStatusBadgeStyle(badge: ModusBadgeElement, color: StatusBadgeSeman
 
 export function createCycleStatusBadge(status: CycleStatus) {
   const badge = document.createElement('modus-wc-badge')
-  applyStatusBadgeStyle(badge, cycleStatusBadgeColor(status), CYCLE_STATUS_LABELS[status])
+  applyStatusBadgeStyle(badge, cycleStatusBadgeColor(status), CYCLE_STATUS_LABELS[status], true)
   return badge
 }
 
@@ -153,6 +158,7 @@ export function createManagerTeamListStatusBadge(status: ManagerTeamListStatus) 
     badge,
     managerTeamListStatusBadgeColor(status),
     MANAGER_TEAM_LIST_STATUS_LABELS[status],
+    true,
   )
   return badge
 }
@@ -166,6 +172,7 @@ export function createReviewDisplayStatusBadge(
     badge,
     reviewDisplayStatusBadgeColor(displayStatus),
     reviewDisplayStatusBadgeLabel(displayStatus, options?.forTable),
+    true,
   )
   return badge
 }

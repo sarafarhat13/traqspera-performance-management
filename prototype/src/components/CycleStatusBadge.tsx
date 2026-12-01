@@ -10,7 +10,7 @@ export function CycleStatusBadge({ status }: { status: CycleStatus }) {
       variant="outlined"
       color={color}
       size="sm"
-      customClass={statusBadgeCustomClass(color)}
+      customClass={statusBadgeCustomClass(color, true)}
     >
       {CYCLE_STATUS_LABELS[status]}
     </ModusWcBadge>

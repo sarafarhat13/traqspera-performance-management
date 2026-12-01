@@ -2227,6 +2227,19 @@ modus-wc-badge .modus-wc-badge.modus-wc-badge-outlined.tq-status-badge--tertiary
   color: var(--modus-wc-color-base-content-low-contrast, #6a6e79) !important;
 }
 
+/* Soft outlined pills on the performance dashboard, cycle, and manager lists. */
+modus-wc-badge .modus-wc-badge.tq-status-badge--pill {
+  height: auto !important;
+  max-height: none !important;
+  padding: 0.125rem 0.625rem !important;
+  border-radius: 9999px !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25rem !important;
+}
+
 .tq-dashboard-filter-bar__filter-btn {
   min-width: 2.5rem;
 }

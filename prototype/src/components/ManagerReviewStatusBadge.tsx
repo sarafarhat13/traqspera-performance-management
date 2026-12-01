@@ -28,7 +28,7 @@ export function ManagerReviewStatusBadge({ status, cycle, review }: ManagerRevie
       variant="outlined"
       color={color}
       size="sm"
-      customClass={statusBadgeCustomClass(color)}
+      customClass={statusBadgeCustomClass(color, true)}
     >
       {MANAGER_TEAM_LIST_STATUS_LABELS[listStatus]}
     </ModusWcBadge>

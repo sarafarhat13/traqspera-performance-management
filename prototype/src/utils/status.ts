@@ -106,8 +106,9 @@ export function statusBadgeColor(status: ReviewStatus): StatusBadgeSemanticColor
   return reviewDisplayStatusBadgeColor(reviewDisplayStatusFromReviewStatus(status))
 }
 
-export function statusBadgeCustomClass(color: StatusBadgeSemanticColor): string {
-  return `tq-status-badge tq-status-badge--${color}`
+export function statusBadgeCustomClass(color: StatusBadgeSemanticColor, pill = false): string {
+  const base = `tq-status-badge tq-status-badge--${color}`
+  return pill ? `${base} tq-status-badge--pill` : base
 }
 
 /** Date-only ISO strings (`YYYY-MM-DD`) are parsed as local dates; `new Date()` would treat them as UTC. */

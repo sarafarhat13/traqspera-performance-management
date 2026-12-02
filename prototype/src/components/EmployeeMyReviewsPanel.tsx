@@ -33,6 +33,8 @@ type EmployeeMyReviewsPanelProps = {
   onAcknowledge: (reviewId: string) => void
   onViewDetails: (reviewId: string) => void
   onManagerReview?: (reviewId: string) => void
+  /** My Info performance only opens the detail view after the review is complete. */
+  viewDetailsOnlyWhenComplete?: boolean
 }
 
 function ReviewCard({
@@ -43,6 +45,7 @@ function ReviewCard({
   onAcknowledge,
   onViewDetails,
   onManagerReview,
+  viewDetailsOnlyWhenComplete = false,
 }: {
   row: ReviewRow
   audience: ReviewsAudience
@@ -51,12 +54,20 @@ function ReviewCard({
   onAcknowledge: (reviewId: string) => void
   onViewDetails: (reviewId: string) => void
   onManagerReview?: (reviewId: string) => void
+  viewDetailsOnlyWhenComplete?: boolean
 }) {
   const { review, cycle, template } = row
   const needsSelfEval = cycle ? needsEmployeeSelfEval(cycle, review) : review.status === 'self_eval_pending'
   const needsAcknowledgement = review.status === 'acknowledgement_pending'
   const overallRatingLabel = cycle ? reviewOverallRatingLabel(cycle, review) : null
   const showEmployeeActions = audience === 'self'
+  const canAddSelfEvalInput =
+    showEmployeeActions &&
+    !review.selfEval?.completedAt &&
+    review.status !== 'completed' &&
+    review.status !== 'acknowledgement_pending' &&
+    (needsSelfEval || review.status === 'self_eval_pending')
+  const canViewDetails = !viewDetailsOnlyWhenComplete || review.status === 'completed'
   const showManagerReview =
     audience === 'stakeholder' &&
     activePersonId &&
@@ -101,7 +112,7 @@ function ReviewCard({
           />
         )}
         <div className="mt-1 flex flex-wrap gap-2">
-          {showEmployeeActions && needsSelfEval && (
+          {canAddSelfEvalInput && (
             <ModusWcButton
               variant="filled"
               color="primary"
@@ -134,14 +145,16 @@ function ReviewCard({
               Complete review
             </ModusWcButton>
           ) : null}
-          <ModusWcButton
-            variant="outlined"
-            color="tertiary"
-            size="sm"
-            onButtonClick={() => onViewDetails(review.id)}
-          >
-            View details
-          </ModusWcButton>
+          {canViewDetails ? (
+            <ModusWcButton
+              variant="outlined"
+              color="tertiary"
+              size="sm"
+              onButtonClick={() => onViewDetails(review.id)}
+            >
+              View details
+            </ModusWcButton>
+          ) : null}
         </div>
       </div>
     </ModusWcCard>
@@ -157,6 +170,7 @@ function ReviewList({
   onAcknowledge,
   onViewDetails,
   onManagerReview,
+  viewDetailsOnlyWhenComplete = false,
 }: {
   rows: ReviewRow[]
   emptyLabel: string
@@ -166,6 +180,7 @@ function ReviewList({
   onAcknowledge: (reviewId: string) => void
   onViewDetails: (reviewId: string) => void
   onManagerReview?: (reviewId: string) => void
+  viewDetailsOnlyWhenComplete?: boolean
 }) {
   if (rows.length === 0) {
     return (
@@ -187,6 +202,7 @@ function ReviewList({
           onAcknowledge={onAcknowledge}
           onViewDetails={onViewDetails}
           onManagerReview={onManagerReview}
+          viewDetailsOnlyWhenComplete={viewDetailsOnlyWhenComplete}
         />
       ))}
     </div>
@@ -290,6 +306,7 @@ export function EmployeeMyReviewsPanel({
   onAcknowledge,
   onViewDetails,
   onManagerReview,
+  viewDetailsOnlyWhenComplete = false,
 }: EmployeeMyReviewsPanelProps) {
   const [activeTabIndex, setActiveTabIndex] = useState(0)
   const [demoEmptyView, setDemoEmptyView] = useState(false)
@@ -338,6 +355,7 @@ export function EmployeeMyReviewsPanel({
           onAcknowledge={onAcknowledge}
           onViewDetails={onViewDetails}
           onManagerReview={onManagerReview}
+          viewDetailsOnlyWhenComplete={viewDetailsOnlyWhenComplete}
         />
       </div>
 
@@ -351,6 +369,7 @@ export function EmployeeMyReviewsPanel({
           onAcknowledge={onAcknowledge}
           onViewDetails={onViewDetails}
           onManagerReview={onManagerReview}
+          viewDetailsOnlyWhenComplete={viewDetailsOnlyWhenComplete}
         />
       </div>
 

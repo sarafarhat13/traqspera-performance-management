@@ -225,7 +225,13 @@ export function EmployeeDetails({ myPerformanceVisit = 0 }: { myPerformanceVisit
       })
   }, [person, state.reviews, getCycle, getTemplate, state.selectedReviewId])
 
+  const reviewIsComplete = (reviewId: string) =>
+    employeeReviews.some(
+      ({ review }) => review.id === reviewId && review.status === 'completed',
+    )
+
   const openReviewDetail = (reviewId: string) => {
+    if (isOwnEmployeeView && !reviewIsComplete(reviewId)) return
     selectReview(reviewId)
     setDetailReviewId(reviewId)
     setPerformanceMode('detail')
@@ -238,6 +244,7 @@ export function EmployeeDetails({ myPerformanceVisit = 0 }: { myPerformanceVisit
     if (performanceMode !== 'list') return
     const exists = employeeReviews.some(({ review }) => review.id === state.selectedReviewId)
     if (!exists) return
+    if (isOwnEmployeeView && !reviewIsComplete(state.selectedReviewId)) return
     setDetailReviewId(state.selectedReviewId)
     setPerformanceMode('detail')
   }, [
@@ -247,6 +254,7 @@ export function EmployeeDetails({ myPerformanceVisit = 0 }: { myPerformanceVisit
     state.selectedReviewId,
     employeeReviews,
     performanceMode,
+    isOwnEmployeeView,
   ])
 
   const handleBack = () => {
@@ -330,6 +338,7 @@ export function EmployeeDetails({ myPerformanceVisit = 0 }: { myPerformanceVisit
           setPerformanceMode('acknowledgement')
         }}
         onViewDetails={openReviewDetail}
+        viewDetailsOnlyWhenComplete
       />
     )
 

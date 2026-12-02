@@ -6,6 +6,7 @@ import {
   ModusWcTypography,
 } from '@trimble-oss/moduswebcomponents-react'
 import { useModusDialog } from '../utils/useModusDialog'
+import { useSubmitToast } from './SubmitToast'
 
 type SelfEvaluationActionsProps = {
   onSaveForLater: () => void
@@ -15,6 +16,7 @@ type SelfEvaluationActionsProps = {
 const SELF_EVAL_SUBMIT_CONFIRM_MODAL_ID = 'self-eval-submit-confirm'
 
 export function SelfEvaluationActions({ onSaveForLater, onSubmit }: SelfEvaluationActionsProps) {
+  const showSubmitToast = useSubmitToast()
   const [confirmOpen, setConfirmOpen] = useState(false)
   const closeConfirm = useCallback(() => setConfirmOpen(false), [])
   const { requestClose } = useModusDialog(
@@ -26,6 +28,10 @@ export function SelfEvaluationActions({ onSaveForLater, onSubmit }: SelfEvaluati
   const confirmSubmit = () => {
     requestClose()
     onSubmit()
+    showSubmitToast({
+      title: 'Review submitted',
+      description: 'Your self-evaluation was submitted.',
+    })
   }
 
   return (

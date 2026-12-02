@@ -741,6 +741,12 @@ modus-wc-card [slot='footer'].tq-review-acceptance-footer {
   white-space: normal;
 }
 
+.tq-submit-toast.modus-wc-toast {
+  z-index: 200;
+  max-width: min(28rem, calc(100vw - 2rem));
+  white-space: normal;
+}
+
 .tq-launch-wizard-page__footer-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2415,10 +2421,12 @@ modus-wc-badge .modus-wc-badge.tq-status-badge--pill {
 
 .tq-cycle-stage-cards > .tq-cycle-stage-cards__parallel {
   flex: 2 1 0;
+  align-self: flex-start;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   min-width: 0;
+  height: auto;
   padding: 0.75rem;
   border: 1px solid var(--modus-wc-color-base-300, #cbcdd6);
   border-radius: var(--modus-wc-border-radius-lg, 0.5rem);
@@ -2428,7 +2436,7 @@ modus-wc-badge .modus-wc-badge.tq-status-badge--pill {
 
 .tq-cycle-stage-cards__parallel-row {
   display: flex;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   gap: 0;
   min-width: 0;
   overflow: hidden;
@@ -2444,10 +2452,17 @@ modus-wc-badge .modus-wc-badge.tq-status-badge--pill {
 .tq-cycle-stage-cards__parallel-row > button.tq-cycle-stage-card,
 .tq-cycle-stage-cards__parallel-row > .tq-cycle-stage-card {
   width: auto;
+  height: auto;
+  min-height: 0;
+  align-self: stretch;
   border: none;
   border-radius: 0;
   box-shadow: none;
   background-color: transparent;
+}
+
+.tq-cycle-stage-cards__parallel .tq-cycle-stage-card__due {
+  margin-top: 0;
 }
 
 .tq-cycle-stage-cards__parallel-row > .tq-cycle-stage-card + .tq-cycle-stage-card {
@@ -2493,6 +2508,11 @@ modus-wc-badge .modus-wc-badge.tq-status-badge--pill {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
+}
+
+.tq-cycle-stage-card__due {
+  margin-top: auto;
+  margin-bottom: 0;
 }
 
 .tq-cycle-stage-card--active {

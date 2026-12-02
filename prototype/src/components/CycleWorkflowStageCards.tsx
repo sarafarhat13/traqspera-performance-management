@@ -1,10 +1,13 @@
 import { ModusWcTypography } from '@trimble-oss/moduswebcomponents-react'
-import type { PerformanceReview, ReviewCycle } from '../types'
+import type { PerformanceReview, ReviewCycle, WorkflowStepType } from '../types'
+import { formatDate } from '../utils/status'
 import {
   computeCycleWorkflowStageCounts,
   cycleUsesParallelKickoff,
   getCycleWorkflowStageCards,
+  getEnabledWorkflowSteps,
   WORKFLOW_REVIEW_STAGE_LABELS,
+  workflowFromLegacy,
   type CycleWorkflowStageCard,
 } from '../utils/workflow'
 
@@ -15,6 +18,23 @@ type CycleWorkflowStageCardsProps = {
   reviews: PerformanceReview[]
   activeStage?: CycleWorkflowStageFilter
   onStageChange?: (stage: CycleWorkflowStageFilter) => void
+}
+
+function dueDateForStage(cycle: ReviewCycle, stage: CycleWorkflowStageCard): string | null {
+  if (stage === 'complete') return null
+  const workflow = cycle.workflow ?? workflowFromLegacy(cycle.includesSelfEvaluation)
+  const steps = getEnabledWorkflowSteps(workflow)
+  const stepType: WorkflowStepType =
+    stage === 'employee_review'
+      ? 'employee'
+      : stage === 'manager_review'
+        ? 'manager'
+        : 'acknowledgement'
+  const step =
+    steps.find((item) => item.type === stepType) ??
+    (stage === 'manager_review' ? steps.find((item) => item.type === 'rating_scale') : undefined)
+  const deadline = step?.deadline?.trim()
+  return deadline || null
 }
 
 const STAGE_CARD_META: Record<
@@ -77,6 +97,8 @@ export function CycleWorkflowStageCards({
     const value = counts[stage]
     const selected = interactive && activeStage === stage
     const stageLabel = WORKFLOW_REVIEW_STAGE_LABELS[stage]
+    const dueDate = dueDateForStage(cycle, stage)
+    const dueLabel = dueDate ? `Due ${formatDate(dueDate)}` : null
 
     const cardClass = [
       'tq-dashboard-kpi-card',
@@ -110,6 +132,16 @@ export function CycleWorkflowStageCards({
             label={meta.metricLabel}
           />
         </div>
+        {dueLabel ? (
+          <div className="tq-cycle-stage-card__due">
+            <ModusWcTypography
+              hierarchy="p"
+              size="xs"
+              customClass="!m-0 min-w-0 text-left text-[var(--modus-wc-color-base-content-low-contrast)]"
+              label={dueLabel}
+            />
+          </div>
+        ) : null}
       </>
     )
 
@@ -127,7 +159,11 @@ export function CycleWorkflowStageCards({
         type="button"
         className={cardClass}
         aria-pressed={selected}
-        aria-label={`${stageLabel}, ${value} ${meta.metricLabel}`}
+        aria-label={
+          dueLabel
+            ? `${stageLabel}, ${dueLabel}, ${value} ${meta.metricLabel}`
+            : `${stageLabel}, ${value} ${meta.metricLabel}`
+        }
         onClick={() => onStageChange?.(selected ? 'all' : stage)}
       >
         {inner}
@@ -165,13 +201,6 @@ export function CycleWorkflowStageCards({
       )}
       {showParallelGroup ? (
         <div className="tq-cycle-stage-cards__parallel" role="group" aria-label="Open at the same time">
-          <ModusWcTypography
-            hierarchy="p"
-            size="xs"
-            weight="semibold"
-            customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
-            label="Open at the same time"
-          />
           <div className="tq-cycle-stage-cards__parallel-row">
             {parallelStages.map((stage) => renderStageCard(stage))}
           </div>

@@ -27,6 +27,7 @@ import { managerReviewAllowsSupportingDocuments } from '../utils/supportingDocum
 import { formatEmployeeNameWithCode } from '../utils/employeeCode'
 import { ReturnReviewToEmployeeAction } from './ReturnReviewToEmployeeAction'
 import { useModusDialog } from '../utils/useModusDialog'
+import { useSubmitToast } from './SubmitToast'
 const AUTO_SAVE_MS = 800
 const MANAGER_SUBMIT_CONFIRM_MODAL_ID = 'manager-submit-confirm-modal'
 
@@ -56,6 +57,7 @@ export function ManagerReviewForm() {
     getTemplate,
     getPerson,
   } = usePerformance()
+  const showSubmitToast = useSubmitToast()
   const review = state.selectedReviewId ? getReview(state.selectedReviewId) : undefined
   const cycle = review ? getCycle(review.cycleId) : undefined
   const template = cycle ? getTemplate(cycle.templateId) : undefined
@@ -183,6 +185,10 @@ export function ManagerReviewForm() {
       buildPayload(),
       showSupportingDocuments ? supportingDocuments : undefined,
     )
+    showSubmitToast({
+      title: 'Review submitted',
+      description: `Your review for ${employeeName} was submitted.`,
+    })
   }
 
   const draftStatusLabel =

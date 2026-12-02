@@ -6,6 +6,7 @@ import { navPageFromView, navTargetFromNavPage } from './navigation'
 import type { TraqsperaNavPage } from './layouts/traqsperaShellConstants'
 import { PerformanceRouterShell } from './routing/PerformanceRouterShell'
 import { PerformanceUrlSync } from './routing/PerformanceUrlSync'
+import { SubmitToastProvider } from './components/SubmitToast'
 
 /** Demo persona for Performance admin surfaces (templates, cycles, review groups). */
 const HR_ADMIN_DEMO_PERSON_ID = 'hr-1'
@@ -89,7 +90,9 @@ export default function App() {
     <PerformanceRouterShell mode="browser">
       <PerformanceProvider>
         <PerformanceUrlSync />
-        <PerformanceApp />
+        <SubmitToastProvider>
+          <PerformanceApp />
+        </SubmitToastProvider>
       </PerformanceProvider>
     </PerformanceRouterShell>
   )

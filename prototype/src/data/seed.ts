@@ -1259,6 +1259,7 @@ export const seedCycles: ReviewCycle[] = [
     startDate: '2026-06-01',
     dueDate: '2026-12-15',
     includesSelfEvaluation: true,
+    workflowKickoffMode: 'parallel',
     workflow: workflowWithDeadlines(createDefaultWorkflowSteps(), {
       employee: '2026-08-31',
       manager: '2026-10-31',

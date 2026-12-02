@@ -2413,6 +2413,67 @@ modus-wc-badge .modus-wc-badge.tq-status-badge--pill {
   min-width: 0;
 }
 
+.tq-cycle-stage-cards > .tq-cycle-stage-cards__parallel {
+  flex: 2 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--modus-wc-color-base-300, #cbcdd6);
+  border-radius: var(--modus-wc-border-radius-lg, 0.5rem);
+  background-color: var(--modus-wc-color-base-page, #fff);
+  box-shadow: var(--app-elevation-sm, 0 1px 3px rgb(0 0 0 / 0.08));
+}
+
+.tq-cycle-stage-cards__parallel-row {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--modus-wc-color-base-200, #e0e1e9);
+  border-radius: var(--modus-wc-border-radius-md, 0.375rem);
+}
+
+.tq-cycle-stage-cards__parallel-row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.tq-cycle-stage-cards__parallel-row > button.tq-cycle-stage-card,
+.tq-cycle-stage-cards__parallel-row > .tq-cycle-stage-card {
+  width: auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: transparent;
+}
+
+.tq-cycle-stage-cards__parallel-row > .tq-cycle-stage-card + .tq-cycle-stage-card {
+  border-left: 1px solid var(--modus-wc-color-base-200, #e0e1e9);
+}
+
+.tq-cycle-stage-cards__parallel-row > .tq-dashboard-kpi-card--interactive:hover,
+.tq-cycle-stage-cards__parallel-row > .tq-cycle-stage-card--active,
+.tq-cycle-stage-cards__parallel-row > .tq-cycle-stage-card--active:hover {
+  border-top-color: transparent;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  background-color: color-mix(
+    in srgb,
+    var(--modus-wc-color-primary, #0063a3) 8%,
+    var(--modus-wc-color-base-page, #fff)
+  );
+}
+
+.tq-cycle-stage-cards__parallel-row > .tq-cycle-stage-card + .tq-dashboard-kpi-card--interactive:hover,
+.tq-cycle-stage-cards__parallel-row > .tq-cycle-stage-card + .tq-cycle-stage-card--active,
+.tq-cycle-stage-cards__parallel-row > .tq-cycle-stage-card + .tq-cycle-stage-card--active:hover {
+  border-left-color: var(--modus-wc-color-base-200, #e0e1e9);
+}
+
 .tq-cycle-stage-card {
   gap: var(--modus-wc-spacing-xs, 0.5rem);
   min-height: 0;
@@ -2506,6 +2567,10 @@ button.tq-cycle-stage-card {
   .tq-cycle-stage-cards > * {
     flex: 0 0 8.5rem;
     scroll-snap-align: start;
+  }
+
+  .tq-cycle-stage-cards > .tq-cycle-stage-cards__parallel {
+    flex: 0 0 18rem;
   }
 }
 

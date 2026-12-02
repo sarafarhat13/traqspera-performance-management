@@ -12,6 +12,7 @@ import {
 } from './status'
 import {
   formatCurrentStageDue,
+  getReviewDisplayStatus,
   isReviewActionRequired,
   WORKFLOW_REVIEW_STAGE_LABELS,
   workflowReviewStageBadgeColor,
@@ -370,23 +371,28 @@ export function createStageDueCell(
     return empty
   }
 
-  const actionRequired = isReviewActionRequired(review, context)
+  const overdue = getReviewDisplayStatus(cycle, review) === 'overdue'
+  const actionRequired = !overdue && isReviewActionRequired(review, context)
   const row = document.createElement('div')
   row.className = 'flex min-w-0 items-start gap-1.5'
 
-  if (actionRequired) {
+  if (overdue || actionRequired) {
     const icon = document.createElement('modus-wc-icon')
-    icon.setAttribute('name', 'warning')
+    icon.setAttribute('name', overdue ? 'alert' : 'warning')
     icon.setAttribute('size', 'xs')
-    icon.setAttribute('aria-label', 'Action required')
-    icon.className = 'shrink-0 text-[var(--modus-wc-color-warning)]'
+    icon.setAttribute('aria-label', overdue ? 'Overdue' : 'Action required')
+    icon.className = overdue
+      ? 'shrink-0 text-[var(--modus-wc-color-error)]'
+      : 'shrink-0 text-[var(--modus-wc-color-warning)]'
     row.appendChild(icon)
   }
 
   const text = document.createElement('span')
-  text.className = actionRequired
-    ? 'min-w-0 text-sm font-semibold text-[var(--modus-wc-color-warning)]'
-    : 'min-w-0 text-sm text-[var(--modus-wc-color-base-content-low-contrast)]'
+  text.className = overdue
+    ? 'min-w-0 text-sm text-[var(--modus-wc-color-error)]'
+    : actionRequired
+      ? 'min-w-0 text-sm font-semibold text-[var(--modus-wc-color-warning)]'
+      : 'min-w-0 text-sm text-[var(--modus-wc-color-base-content-low-contrast)]'
   text.textContent = label
   row.appendChild(text)
 

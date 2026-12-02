@@ -47,18 +47,23 @@ import {
   type DashboardReviewStatusFilter,
 } from '../utils/dashboardFilters'
 import {
+  applyWorkflowDeadlineChange,
+  compareIsoDateStrings,
+  cycleUsesParallelKickoff,
   cycleIncludesRatingScale,
+  getMinDeadlineForWorkflowStep,
   getReviewCycleStageChipStatus,
+  getWorkflowDueDateSteps,
   type CycleStageChipStatus,
   getReviewDisplayStatus,
   getReviewWorkflowStage,
+  isWorkflowDeadlinesOrderValid,
   reviewOverallRatingLabel,
-  stepDeadlineOrCycleEnd,
   WORKFLOW_STEP_META,
   workflowFromLegacy,
   type CycleWorkflowStageCard,
 } from '../utils/workflow'
-import type { WorkflowStepType } from '../types'
+import type { WorkflowKickoffMode, WorkflowStep, WorkflowStepType } from '../types'
 import type { ReviewDisplayStatus } from '../utils/status'
 import {
   CycleWorkflowStageCards,
@@ -100,9 +105,7 @@ export function CycleDetailView() {
   const [templatePreviewOpen, setTemplatePreviewOpen] = useState(false)
   const [closeModalOpen, setCloseModalOpen] = useState(false)
   const [draftName, setDraftName] = useState('')
-  const [draftSelfEvalDue, setDraftSelfEvalDue] = useState('')
-  const [draftManagerDue, setDraftManagerDue] = useState('')
-  const [draftAckDue, setDraftAckDue] = useState('')
+  const [draftWorkflow, setDraftWorkflow] = useState<WorkflowStep[] | null>(null)
   const [filters, setFilters] = useState<DashboardFilters>(() => createDefaultDashboardFilters())
   const [workflowStageFilter, setWorkflowStageFilter] = useState<CycleWorkflowStageFilter>('all')
   const [filterFieldsKey, setFilterFieldsKey] = useState(0)
@@ -261,28 +264,14 @@ export function CycleDetailView() {
     dialog?.close()
   }, [editModalOpen])
 
-  const workflowForCycle = useMemo(() => {
-    if (!cycle) return []
-    return cycle.workflow ?? workflowFromLegacy(cycle.includesSelfEvaluation)
-  }, [cycle])
-
-  const workflowStepEnabled = useCallback(
-    (type: WorkflowStepType) =>
-      workflowForCycle.some((step) => step.type === type && step.enabled),
-    [workflowForCycle],
-  )
+  const editKickoffMode: WorkflowKickoffMode = cycle && cycleUsesParallelKickoff(cycle)
+    ? 'parallel'
+    : 'sequential'
 
   const openEditModal = () => {
     if (!cycle) return
-    const workflow = cycle.workflow ?? workflowFromLegacy(cycle.includesSelfEvaluation)
-    const dueFor = (type: WorkflowStepType) => {
-      const step = workflow.find((s) => s.type === type)
-      return stepDeadlineOrCycleEnd(cycle, step)
-    }
     setDraftName(cycle.name)
-    setDraftSelfEvalDue(workflowStepEnabled('employee') ? dueFor('employee') : '')
-    setDraftManagerDue(workflowStepEnabled('manager') ? dueFor('manager') : '')
-    setDraftAckDue(workflowStepEnabled('acknowledgement') ? dueFor('acknowledgement') : '')
+    setDraftWorkflow(cycle.workflow ?? workflowFromLegacy(cycle.includesSelfEvaluation))
     setEditModalOpen(true)
   }
 
@@ -292,54 +281,75 @@ export function CycleDetailView() {
     dialog?.close()
   }
 
-  const cycleEditDatesValid = useMemo(() => {
-    if (!cycle) return false
-    const checks: string[] = []
-    if (workflowStepEnabled('employee')) checks.push(draftSelfEvalDue)
-    if (workflowStepEnabled('manager')) checks.push(draftManagerDue)
-    if (workflowStepEnabled('acknowledgement')) checks.push(draftAckDue)
-    if (checks.length === 0) return true
-    const cycleStart =
-      getCycleDisplayStartDate(cycle) || new Date().toISOString().slice(0, 10)
-    return checks.every((date) => isReviewDateRangeValid(cycleStart, date))
-  }, [
-    cycle,
-    draftSelfEvalDue,
-    draftManagerDue,
-    draftAckDue,
-    workflowStepEnabled,
-  ])
+  const cycleEditStartDate = cycle
+    ? getCycleDisplayStartDate(cycle) || new Date().toISOString().slice(0, 10)
+    : ''
+
+  const cycleEditDatesBeforeStart = useMemo(() => {
+    if (!draftWorkflow || !cycleEditStartDate) return false
+    return getWorkflowDueDateSteps(draftWorkflow).some(
+      (step) => !isReviewDateRangeValid(cycleEditStartDate, step.deadline ?? ''),
+    )
+  }, [cycleEditStartDate, draftWorkflow])
+
+  const cycleEditOrderValid = useMemo(() => {
+    if (!draftWorkflow) return false
+    return isWorkflowDeadlinesOrderValid(draftWorkflow, editKickoffMode)
+  }, [draftWorkflow, editKickoffMode])
+
+  const cycleEditDatesValid = Boolean(draftWorkflow) && !cycleEditDatesBeforeStart && cycleEditOrderValid
 
   const canSaveCycleEdit =
     draftName.trim().length > 0 && Boolean(cycle) && cycleEditDatesValid
 
+  const setDraftStepDeadline = (stepId: string, rawDeadline: string) => {
+    setDraftWorkflow((current) =>
+      current ? applyWorkflowDeadlineChange(current, stepId, rawDeadline, editKickoffMode) : current,
+    )
+  }
+
+  const draftDateField = (type: WorkflowStepType) => {
+    if (!draftWorkflow) return null
+    const step = draftWorkflow.find((item) => item.type === type && item.enabled)
+    if (!step) return null
+    const orderMin = getMinDeadlineForWorkflowStep(draftWorkflow, step.id, editKickoffMode)
+    const deadline = step.deadline ?? ''
+    const beforeStart =
+      Boolean(deadline.trim() && cycleEditStartDate) &&
+      !isReviewDateRangeValid(cycleEditStartDate, deadline)
+    const beforeOrder = Boolean(
+      orderMin && deadline.trim() && compareIsoDateStrings(deadline, orderMin) < 0,
+    )
+    const feedback = beforeStart
+      ? {
+          level: 'error' as const,
+          message: `Must be on or after ${formatDate(cycleEditStartDate)} (cycle start date).`,
+        }
+      : beforeOrder
+        ? {
+            level: 'error' as const,
+            message:
+              editKickoffMode === 'parallel' && type === 'acknowledgement'
+                ? `Must be on or after ${formatDate(orderMin!)} (the later of the two evaluations).`
+                : `Must be on or after ${formatDate(orderMin!)} (previous step due date).`,
+          }
+        : undefined
+    const minCandidates = [cycleEditStartDate, orderMin].filter((value): value is string =>
+      Boolean(value?.trim()),
+    )
+    const min = minCandidates.sort((left, right) => compareIsoDateStrings(left, right)).at(-1)
+    return { step, deadline, min, feedback }
+  }
+
   const handleSaveCycleEdit = () => {
-    if (!cycle || !canSaveCycleEdit) return
+    if (!cycle || !draftWorkflow || !canSaveCycleEdit) return
     if (cycle.status === 'active' || cycle.status === 'draft') {
-      const workflow = cycle.workflow ?? workflowFromLegacy(cycle.includesSelfEvaluation)
-
-      let nextWorkflow = workflow
-      const applyStepDeadline = (type: WorkflowStepType, date: string) => {
-        nextWorkflow = nextWorkflow.map((step) =>
-          step.type === type ? { ...step, deadline: date } : step,
-        )
-      }
-      if (workflowStepEnabled('employee')) {
-        applyStepDeadline('employee', draftSelfEvalDue)
-      }
-      if (workflowStepEnabled('manager')) {
-        applyStepDeadline('manager', draftManagerDue)
-      }
-      if (workflowStepEnabled('acknowledgement')) {
-        applyStepDeadline('acknowledgement', draftAckDue)
-      }
-
-      const latestDue = computeCycleDueDateFromWorkflow(nextWorkflow, cycle.dueDate)
+      const latestDue = computeCycleDueDateFromWorkflow(draftWorkflow, cycle.dueDate)
 
       updateCycle(cycle.id, {
         name: draftName.trim(),
         dueDate: latestDue,
-        workflow: nextWorkflow,
+        workflow: draftWorkflow,
       })
     }
     closeEditModal()
@@ -560,39 +570,52 @@ export function CycleDetailView() {
                   value={draftName}
                   onInputChange={(e) => setDraftName(readInputString(e as CustomEvent))}
                 />
-                {workflowStepEnabled('employee') && (
-                  <ModusWcDate
-                    label={WORKFLOW_STEP_META.employee.dueDateLabel}
-                    size="sm"
-                    required
-                    value={draftSelfEvalDue}
-                    onInputChange={(e) => setDraftSelfEvalDue(readInputString(e as CustomEvent))}
-                  />
-                )}
-                {workflowStepEnabled('manager') && (
-                  <ModusWcDate
-                    label={WORKFLOW_STEP_META.manager.dueDateLabel}
-                    size="sm"
-                    required
-                    value={draftManagerDue}
-                    onInputChange={(e) => setDraftManagerDue(readInputString(e as CustomEvent))}
-                  />
-                )}
-                {workflowStepEnabled('acknowledgement') && (
-                  <ModusWcDate
-                    label={WORKFLOW_STEP_META.acknowledgement.dueDateLabel}
-                    size="sm"
-                    required
-                    value={draftAckDue}
-                    onInputChange={(e) => setDraftAckDue(readInputString(e as CustomEvent))}
-                  />
-                )}
-                {!cycleEditDatesValid && (
+                <ModusWcTypography
+                  hierarchy="p"
+                  size="sm"
+                  customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
+                  label={
+                    editKickoffMode === 'parallel'
+                      ? 'Parallel — self-evaluation and manager review can have different due dates. Acknowledgment must be on or after the later of those two.'
+                      : 'Sequential — each due date must be on or after the previous step.'
+                  }
+                />
+                {(['employee', 'manager', 'acknowledgement'] as const).map((type) => {
+                  const field = draftDateField(type)
+                  if (!field) return null
+                  return (
+                    <ModusWcDate
+                      key={field.step.id}
+                      label={WORKFLOW_STEP_META[type].dueDateLabel}
+                      size="sm"
+                      required
+                      value={field.deadline}
+                      min={field.min}
+                      feedback={field.feedback}
+                      onInputChange={(e) =>
+                        setDraftStepDeadline(field.step.id, readInputString(e as CustomEvent))
+                      }
+                    />
+                  )
+                })}
+                {cycleEditDatesBeforeStart && (
                   <ModusWcTypography
                     hierarchy="p"
                     size="sm"
-                    customClass="text-[var(--modus-wc-color-danger)]"
+                    customClass="!m-0 text-[var(--modus-wc-color-error)]"
                     label="Each due date must be on or after the cycle start date."
+                  />
+                )}
+                {draftWorkflow && !cycleEditOrderValid && (
+                  <ModusWcTypography
+                    hierarchy="p"
+                    size="sm"
+                    customClass="!m-0 text-[var(--modus-wc-color-error)]"
+                    label={
+                      editKickoffMode === 'parallel'
+                        ? 'Acknowledgment must be on or after the later of the two evaluation due dates.'
+                        : 'Each due date must be on or after the previous step.'
+                    }
                   />
                 )}
               </>
@@ -693,6 +716,24 @@ export function CycleDetailView() {
                   </ModusWcButton>
                 ) : null}
               </div>
+            </div>
+            <div>
+              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Workflow" />
+              <ModusWcTypography
+                hierarchy="p"
+                size="sm"
+                label={editKickoffMode === 'parallel' ? 'Parallel' : 'Sequential'}
+              />
+              <ModusWcTypography
+                hierarchy="p"
+                size="xs"
+                customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
+                label={
+                  editKickoffMode === 'parallel'
+                    ? 'Self-evaluation and manager review start together.'
+                    : 'One phase starts after the other.'
+                }
+              />
             </div>
             <div>
               <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Employees" />

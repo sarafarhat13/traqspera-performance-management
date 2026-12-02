@@ -2,6 +2,7 @@ import { ModusWcTypography } from '@trimble-oss/moduswebcomponents-react'
 import type { PerformanceReview, ReviewCycle } from '../types'
 import {
   computeCycleWorkflowStageCounts,
+  cycleUsesParallelKickoff,
   getCycleWorkflowStageCards,
   WORKFLOW_REVIEW_STAGE_LABELS,
   type CycleWorkflowStageCard,
@@ -71,6 +72,78 @@ export function CycleWorkflowStageCards({
     </>
   )
 
+  const renderStageCard = (stage: CycleWorkflowStageCard) => {
+    const meta = STAGE_CARD_META[stage]
+    const value = counts[stage]
+    const selected = interactive && activeStage === stage
+    const stageLabel = WORKFLOW_REVIEW_STAGE_LABELS[stage]
+
+    const cardClass = [
+      'tq-dashboard-kpi-card',
+      'tq-cycle-stage-card',
+      interactive ? 'tq-dashboard-kpi-card--interactive' : '',
+      selected ? 'tq-cycle-stage-card--active' : '',
+    ]
+      .filter(Boolean)
+      .join(' ')
+
+    const inner = (
+      <>
+        <ModusWcTypography
+          hierarchy="p"
+          size="xs"
+          weight="semibold"
+          customClass="!m-0 min-w-0 text-left"
+          label={stageLabel}
+        />
+        <div className="tq-cycle-stage-card__metric">
+          <span
+            className={`tq-cycle-stage-card__value tq-dashboard-kpi-card__value--${meta.valueTone}`}
+            aria-hidden="true"
+          >
+            {value}
+          </span>
+          <ModusWcTypography
+            hierarchy="p"
+            size="xs"
+            customClass="!m-0 min-w-0 text-left text-[var(--modus-wc-color-base-content-low-contrast)]"
+            label={meta.metricLabel}
+          />
+        </div>
+      </>
+    )
+
+    if (!interactive) {
+      return (
+        <article key={stage} className={cardClass}>
+          {inner}
+        </article>
+      )
+    }
+
+    return (
+      <button
+        key={stage}
+        type="button"
+        className={cardClass}
+        aria-pressed={selected}
+        aria-label={`${stageLabel}, ${value} ${meta.metricLabel}`}
+        onClick={() => onStageChange?.(selected ? 'all' : stage)}
+      >
+        {inner}
+      </button>
+    )
+  }
+
+  const parallelKickoff = cycleUsesParallelKickoff(cycle)
+  const parallelStages = parallelKickoff
+    ? stageCards.filter((stage) => stage === 'employee_review' || stage === 'manager_review')
+    : []
+  const showParallelGroup = parallelStages.length === 2
+  const trailingStages = showParallelGroup
+    ? stageCards.filter((stage) => stage !== 'employee_review' && stage !== 'manager_review')
+    : stageCards
+
   return (
     <div
       className="tq-cycle-stage-cards"
@@ -90,68 +163,21 @@ export function CycleWorkflowStageCards({
       ) : (
         <article className={totalCardClass}>{totalInner}</article>
       )}
-      {stageCards.map((stage) => {
-        const meta = STAGE_CARD_META[stage]
-        const value = counts[stage]
-        const selected = interactive && activeStage === stage
-        const stageLabel = WORKFLOW_REVIEW_STAGE_LABELS[stage]
-
-        const cardClass = [
-          'tq-dashboard-kpi-card',
-          'tq-cycle-stage-card',
-          interactive ? 'tq-dashboard-kpi-card--interactive' : '',
-          selected ? 'tq-cycle-stage-card--active' : '',
-        ]
-          .filter(Boolean)
-          .join(' ')
-
-        const inner = (
-          <>
-            <ModusWcTypography
-              hierarchy="p"
-              size="xs"
-              weight="semibold"
-              customClass="!m-0 min-w-0 text-left"
-              label={stageLabel}
-            />
-            <div className="tq-cycle-stage-card__metric">
-              <span
-                className={`tq-cycle-stage-card__value tq-dashboard-kpi-card__value--${meta.valueTone}`}
-                aria-hidden="true"
-              >
-                {value}
-              </span>
-              <ModusWcTypography
-                hierarchy="p"
-                size="xs"
-                customClass="!m-0 min-w-0 text-left text-[var(--modus-wc-color-base-content-low-contrast)]"
-                label={meta.metricLabel}
-              />
-            </div>
-          </>
-        )
-
-        if (!interactive) {
-          return (
-            <article key={stage} className={cardClass}>
-              {inner}
-            </article>
-          )
-        }
-
-        return (
-          <button
-            key={stage}
-            type="button"
-            className={cardClass}
-            aria-pressed={selected}
-            aria-label={`${stageLabel}, ${value} ${meta.metricLabel}`}
-            onClick={() => onStageChange?.(selected ? 'all' : stage)}
-          >
-            {inner}
-          </button>
-        )
-      })}
+      {showParallelGroup ? (
+        <div className="tq-cycle-stage-cards__parallel" role="group" aria-label="Open at the same time">
+          <ModusWcTypography
+            hierarchy="p"
+            size="xs"
+            weight="semibold"
+            customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
+            label="Open at the same time"
+          />
+          <div className="tq-cycle-stage-cards__parallel-row">
+            {parallelStages.map((stage) => renderStageCard(stage))}
+          </div>
+        </div>
+      ) : null}
+      {trailingStages.map((stage) => renderStageCard(stage))}
     </div>
   )
 }

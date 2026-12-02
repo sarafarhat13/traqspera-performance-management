@@ -2786,3 +2786,17 @@ button.tq-cycle-stage-card {
     padding: 1rem;
   }
 }
+
+/*
+ * Date calendars are position:fixed, but the modal box scrolls and uses a
+ * transform, so the popup is clipped and the footer paints over it.
+ * While a calendar is open, draw it above the dialog.
+ */
+dialog.modus-wc-modal:has(modus-wc-date .calendar-container) .modus-wc-modal-box {
+  overflow: visible;
+}
+
+dialog.modus-wc-modal modus-wc-date:has(.calendar-container) {
+  position: relative;
+  z-index: 30;
+}

@@ -253,7 +253,7 @@ export function WorkflowStepConfig({
             hierarchy="p"
             size="sm"
             customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
-            label="Both evaluations are open at once until each is submitted. Later steps still run in order after both are complete."
+            label="Both evaluations are open at once and share one due date. Later steps still run in order after both are complete."
           />
         </div>
       )}

@@ -142,6 +142,40 @@ function clampDeadlineToMin(deadline: string, min?: string): string {
   return value
 }
 
+/** Parallel kickoff uses one due date for self-evaluation and manager review. */
+export function parallelEvaluationDeadlinesMatch(workflow: WorkflowStep[]): boolean {
+  const employee = workflow.find((step) => step.enabled && step.type === 'employee')
+  const manager = workflow.find((step) => step.enabled && step.type === 'manager')
+  if (!employee || !manager) return true
+  return (employee.deadline?.trim() ?? '') === (manager.deadline?.trim() ?? '')
+}
+
+/** Parallel kickoff stores one due date on both evaluation steps. Self-evaluation wins when it is set. */
+export function shareParallelEvaluationDeadline(workflow: WorkflowStep[]): WorkflowStep[] {
+  const employee = workflow.find((step) => step.enabled && step.type === 'employee')
+  const manager = workflow.find((step) => step.enabled && step.type === 'manager')
+  if (!employee || !manager) return workflow
+  const shared = employee.deadline?.trim() || manager.deadline?.trim() || ''
+  if (
+    (employee.deadline?.trim() ?? '') === shared &&
+    (manager.deadline?.trim() ?? '') === shared
+  ) {
+    return workflow
+  }
+  return cascadeWorkflowDeadlines(withParallelEvaluationDeadline(workflow, shared), 'parallel')
+}
+
+function withParallelEvaluationDeadline(
+  workflow: WorkflowStep[],
+  deadline: string,
+): WorkflowStep[] {
+  return workflow.map((step) =>
+    step.enabled && (step.type === 'employee' || step.type === 'manager')
+      ? { ...step, deadline }
+      : step,
+  )
+}
+
 /** After a due date edit or reorder, enforce non-decreasing deadlines through the flow. */
 export function cascadeWorkflowDeadlines(
   workflow: WorkflowStep[],
@@ -169,9 +203,13 @@ export function applyWorkflowDeadlineChange(
 ): WorkflowStep[] {
   const min = getMinDeadlineForWorkflowStep(workflow, stepId, kickoffMode)
   const deadline = clampDeadlineToMin(newDeadline, min)
-  const withUpdate = workflow.map((step) =>
-    step.id === stepId ? { ...step, deadline } : step,
-  )
+  const edited = workflow.find((step) => step.id === stepId)
+  const mirrorEvaluations =
+    kickoffMode === 'parallel' &&
+    (edited?.type === 'employee' || edited?.type === 'manager')
+  const withUpdate = mirrorEvaluations
+    ? withParallelEvaluationDeadline(workflow, deadline)
+    : workflow.map((step) => (step.id === stepId ? { ...step, deadline } : step))
   return cascadeWorkflowDeadlines(withUpdate, kickoffMode)
 }
 
@@ -179,6 +217,7 @@ export function isWorkflowDeadlinesOrderValid(
   workflow: WorkflowStep[],
   kickoffMode: WorkflowKickoffMode,
 ): boolean {
+  if (kickoffMode === 'parallel' && !parallelEvaluationDeadlinesMatch(workflow)) return false
   const dueSteps = getWorkflowDueDateSteps(workflow)
   for (let i = 1; i < dueSteps.length; i++) {
     const step = dueSteps[i]

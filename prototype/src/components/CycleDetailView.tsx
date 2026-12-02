@@ -48,6 +48,8 @@ import {
 } from '../utils/dashboardFilters'
 import {
   applyWorkflowDeadlineChange,
+  parallelEvaluationDeadlinesMatch,
+  shareParallelEvaluationDeadline,
   compareIsoDateStrings,
   cycleUsesParallelKickoff,
   cycleIncludesRatingScale,
@@ -270,8 +272,11 @@ export function CycleDetailView() {
 
   const openEditModal = () => {
     if (!cycle) return
+    const source = cycle.workflow ?? workflowFromLegacy(cycle.includesSelfEvaluation)
     setDraftName(cycle.name)
-    setDraftWorkflow(cycle.workflow ?? workflowFromLegacy(cycle.includesSelfEvaluation))
+    setDraftWorkflow(
+      cycleUsesParallelKickoff(cycle) ? shareParallelEvaluationDeadline(source) : source,
+    )
     setEditModalOpen(true)
   }
 
@@ -303,9 +308,14 @@ export function CycleDetailView() {
     draftName.trim().length > 0 && Boolean(cycle) && cycleEditDatesValid
 
   const setDraftStepDeadline = (stepId: string, rawDeadline: string) => {
-    setDraftWorkflow((current) =>
-      current ? applyWorkflowDeadlineChange(current, stepId, rawDeadline, editKickoffMode) : current,
-    )
+    setDraftWorkflow((current) => {
+      if (!current) return current
+      if (editKickoffMode === 'parallel') {
+        const step = current.find((item) => item.id === stepId)
+        if (step?.type === 'manager') return current
+      }
+      return applyWorkflowDeadlineChange(current, stepId, rawDeadline, editKickoffMode)
+    })
   }
 
   const draftDateField = (type: WorkflowStepType) => {
@@ -320,20 +330,29 @@ export function CycleDetailView() {
     const beforeOrder = Boolean(
       orderMin && deadline.trim() && compareIsoDateStrings(deadline, orderMin) < 0,
     )
+    const evaluationDatesDiffer =
+      editKickoffMode === 'parallel' &&
+      (type === 'employee' || type === 'manager') &&
+      !parallelEvaluationDeadlinesMatch(draftWorkflow)
     const feedback = beforeStart
       ? {
           level: 'error' as const,
           message: `Must be on or after ${formatDate(cycleEditStartDate)} (cycle start date).`,
         }
-      : beforeOrder
+      : evaluationDatesDiffer
         ? {
             level: 'error' as const,
-            message:
-              editKickoffMode === 'parallel' && type === 'acknowledgement'
-                ? `Must be on or after ${formatDate(orderMin!)} (the later of the two evaluations).`
-                : `Must be on or after ${formatDate(orderMin!)} (previous step due date).`,
+            message: 'Self-evaluation and manager review use the same due date.',
           }
-        : undefined
+        : beforeOrder
+          ? {
+              level: 'error' as const,
+              message:
+                editKickoffMode === 'parallel' && type === 'acknowledgement'
+                  ? `Must be on or after ${formatDate(orderMin!)} (the evaluation due date).`
+                  : `Must be on or after ${formatDate(orderMin!)} (previous step due date).`,
+            }
+          : undefined
     const minCandidates = [cycleEditStartDate, orderMin].filter((value): value is string =>
       Boolean(value?.trim()),
     )
@@ -344,12 +363,17 @@ export function CycleDetailView() {
   const handleSaveCycleEdit = () => {
     if (!cycle || !draftWorkflow || !canSaveCycleEdit) return
     if (cycle.status === 'active' || cycle.status === 'draft') {
-      const latestDue = computeCycleDueDateFromWorkflow(draftWorkflow, cycle.dueDate)
+      const workflowToSave =
+        editKickoffMode === 'parallel'
+          ? shareParallelEvaluationDeadline(draftWorkflow)
+          : draftWorkflow
+      if (!isWorkflowDeadlinesOrderValid(workflowToSave, editKickoffMode)) return
+      const latestDue = computeCycleDueDateFromWorkflow(workflowToSave, cycle.dueDate)
 
       updateCycle(cycle.id, {
         name: draftName.trim(),
         dueDate: latestDue,
-        workflow: draftWorkflow,
+        workflow: workflowToSave,
       })
     }
     closeEditModal()
@@ -576,26 +600,37 @@ export function CycleDetailView() {
                   customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
                   label={
                     editKickoffMode === 'parallel'
-                      ? 'Parallel — self-evaluation and manager review can have different due dates. Acknowledgment must be on or after the later of those two.'
+                      ? 'Parallel workflows use the same due date for self-evaluation and manager review. Acknowledgment must be on or after that date.'
                       : 'Sequential — each due date must be on or after the previous step.'
                   }
                 />
                 {(['employee', 'manager', 'acknowledgement'] as const).map((type) => {
                   const field = draftDateField(type)
                   if (!field) return null
+                  const managerDateLocked = editKickoffMode === 'parallel' && type === 'manager'
                   return (
-                    <ModusWcDate
-                      key={field.step.id}
-                      label={WORKFLOW_STEP_META[type].dueDateLabel}
-                      size="sm"
-                      required
-                      value={field.deadline}
-                      min={field.min}
-                      feedback={field.feedback}
-                      onInputChange={(e) =>
-                        setDraftStepDeadline(field.step.id, readInputString(e as CustomEvent))
-                      }
-                    />
+                    <div key={field.step.id} className="flex flex-col gap-1">
+                      <ModusWcDate
+                        label={WORKFLOW_STEP_META[type].dueDateLabel}
+                        size="sm"
+                        required
+                        disabled={managerDateLocked}
+                        value={field.deadline}
+                        min={field.min}
+                        feedback={managerDateLocked ? undefined : field.feedback}
+                        onInputChange={(e) =>
+                          setDraftStepDeadline(field.step.id, readInputString(e as CustomEvent))
+                        }
+                      />
+                      {managerDateLocked ? (
+                        <ModusWcTypography
+                          hierarchy="p"
+                          size="xs"
+                          customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
+                          label="Parallel workflows use the same due date for self-evaluation and manager review."
+                        />
+                      ) : null}
+                    </div>
                   )
                 })}
                 {cycleEditDatesBeforeStart && (
@@ -612,9 +647,12 @@ export function CycleDetailView() {
                     size="sm"
                     customClass="!m-0 text-[var(--modus-wc-color-error)]"
                     label={
-                      editKickoffMode === 'parallel'
-                        ? 'Acknowledgment must be on or after the later of the two evaluation due dates.'
-                        : 'Each due date must be on or after the previous step.'
+                      editKickoffMode === 'parallel' &&
+                      !parallelEvaluationDeadlinesMatch(draftWorkflow)
+                        ? 'Self-evaluation and manager review must use the same due date.'
+                        : editKickoffMode === 'parallel'
+                          ? 'Acknowledgment must be on or after the evaluation due date.'
+                          : 'Each due date must be on or after the previous step.'
                     }
                   />
                 )}

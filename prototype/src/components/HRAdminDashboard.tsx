@@ -176,7 +176,7 @@ export function HRAdminDashboard() {
     <TraqsperaPageBody>
       <TraqsperaPageHeader
         title="Review Cycles"
-        subtitle="Launch cycles and track progress."
+        subtitle="Launch review cycles and track progress."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <ModusWcButton

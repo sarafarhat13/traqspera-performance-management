@@ -94,6 +94,7 @@ export function CycleDetailView() {
     state,
     setView,
     openEmployeeReview,
+    openEmployeePerformance,
     getCycle,
     getTemplate,
     getPerson,
@@ -416,6 +417,7 @@ export function CycleDetailView() {
         const employee = getPerson(review.employeeId)
         return {
           id: review.id,
+          employeeId: review.employeeId,
           employeeName: employee
             ? formatEmployeeNameWithCode(employee.name, employee.id)
             : 'Unknown',
@@ -437,7 +439,7 @@ export function CycleDetailView() {
         sortable: true,
         cellRenderer: (value: unknown, row: unknown) =>
           createTableActionButton(String(value), () =>
-            openEmployeeReview(String((row as { id: string }).id)),
+            openEmployeePerformance(String((row as { employeeId: string }).employeeId)),
           ),
       },
       { id: 'department', header: 'Department', accessor: 'department', sortable: true },
@@ -522,6 +524,7 @@ export function CycleDetailView() {
     [
       cycle,
       managerOptions,
+      openEmployeePerformance,
       openEmployeeReview,
       state.activePersonId,
       state.reviews,

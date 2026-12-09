@@ -370,6 +370,7 @@ interface PerformanceContextValue {
   setEmployeeDetailsTab: (tab: EmployeeDetailsTab) => void
   openMyPerformance: () => void
   openEmployeeReview: (reviewId: string) => void
+  openEmployeePerformance: (personId: string) => void
   selectReview: (id: string | null) => void
   startNewTemplate: () => void
   saveTemplate: (template: ReviewTemplate, options?: { silent?: boolean }) => void
@@ -579,6 +580,16 @@ export function PerformanceProvider({
         view: 'employee_details',
       }
     })
+  }, [])
+
+  const openEmployeePerformance = useCallback((personId: string) => {
+    setState((s) => ({
+      ...s,
+      selectedReviewId: null,
+      selectedPersonId: personId,
+      employeeDetailsTab: 'performance',
+      view: 'employee_details',
+    }))
   }, [])
 
   const selectReview = useCallback((id: string | null) => {
@@ -1183,6 +1194,7 @@ export function PerformanceProvider({
       setEmployeeDetailsTab,
       openMyPerformance,
       openEmployeeReview,
+      openEmployeePerformance,
       selectReview,
       startNewTemplate,
       saveTemplate,
@@ -1225,6 +1237,7 @@ export function PerformanceProvider({
       setEmployeeDetailsTab,
       openMyPerformance,
       openEmployeeReview,
+      openEmployeePerformance,
       selectReview,
       startNewTemplate,
       saveTemplate,

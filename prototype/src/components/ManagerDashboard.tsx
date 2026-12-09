@@ -110,6 +110,7 @@ function buildReviewTableRows(
 
     return {
       id: review.id,
+      employeeId: review.employeeId,
       employeeName: employee
         ? formatEmployeeNameWithCode(employee.name, employee.id)
         : 'Employee',
@@ -134,6 +135,7 @@ export function ManagerDashboard() {
     setActivePersonId,
     selectReview,
     openEmployeeReview,
+    openEmployeePerformance,
     getPerson,
     getCycle,
     getTemplate,
@@ -322,7 +324,7 @@ export function ManagerDashboard() {
         sortable: true,
         cellRenderer: (value: unknown, row: unknown) =>
           createTableActionButton(String(value), () =>
-            openEmployeeReview(String((row as { id: string }).id)),
+            openEmployeePerformance(String((row as { employeeId: string }).employeeId)),
           ),
       },
       { id: 'title', header: 'Title', accessor: 'title', sortable: true },
@@ -391,7 +393,7 @@ export function ManagerDashboard() {
         },
       },
     ],
-    [openEmployeeReview, openManagerReview],
+    [openEmployeePerformance, openEmployeeReview, openManagerReview],
   )
 
   const teamReviewsFilteredEmpty = filteredTeamReviews.length === 0

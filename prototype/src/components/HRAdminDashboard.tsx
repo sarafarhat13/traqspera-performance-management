@@ -175,8 +175,8 @@ export function HRAdminDashboard() {
   return (
     <TraqsperaPageBody>
       <TraqsperaPageHeader
-        title="Performance dashboard"
-        subtitle="Monitor review cycles and track employee completion."
+        title="Review Cycles"
+        subtitle="Launch review cycles and track progress."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <ModusWcButton
@@ -212,7 +212,6 @@ export function HRAdminDashboard() {
         <div className="flex flex-col gap-3">
           <div className="flex min-w-0 items-center gap-2">
             <ModusWcIcon name="clipboard" decorative />
-            <ModusWcTypography hierarchy="h4" size="md" weight="semibold" label="Review Cycles" />
           </div>
 
           <PerformanceDashboardFilterBar

@@ -218,7 +218,7 @@ export function TemplateList() {
     <TraqsperaPageBody>
       <TraqsperaPageHeader
         title="Review templates"
-        subtitle="Create and manage evaluation templates (up to 10 questions)."
+        subtitle="Create templates to use when you launch a review cycle."
         onBack={() => setView('hr_dashboard')}
         backAriaLabel="Back to dashboard"
         actions={

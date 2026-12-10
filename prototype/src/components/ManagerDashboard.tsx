@@ -65,13 +65,13 @@ function TeamReviewsSectionTitle() {
         size="md"
         weight="semibold"
         customClass="!m-0"
-        label="Team Performance Reviews"
+        label="Direct Report Reviews"
       />
       <ModusWcTypography
         hierarchy="p"
         size="sm"
         customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
-        label="One review per direct report. Items needing your manager feedback are listed first."
+        label="One review per direct report. Reviews that need your feedback are listed first."
       />
     </div>
   )
@@ -456,7 +456,7 @@ export function ManagerDashboard() {
   return (
     <TraqsperaPageBody>
       <TraqsperaPageHeader
-        title="Manager Dashboard"
+        title="Team Reviews"
         subtitle="Review your team members and conduct evaluations."
         leadingActions={
           <ModusWcIcon name="description" size="sm" decorative customClass="text-[#252a2e]" />

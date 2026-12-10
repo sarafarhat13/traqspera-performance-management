@@ -134,8 +134,6 @@ export function ManagerDashboard() {
     setView,
     setActivePersonId,
     selectReview,
-    openEmployeeReview,
-    openEmployeePerformance,
     getPerson,
     getCycle,
     getTemplate,
@@ -210,7 +208,16 @@ export function ManagerDashboard() {
       }
     }
 
+    const requiresManagerAction = (review: PerformanceReview) => {
+      const cycle = getCycle(review.cycleId)
+      return cycle ? needsManagerReview(cycle, review) : review.status === 'manager_pending'
+    }
+
     return Array.from(byEmployee.values()).sort((left, right) => {
+      const actionDelta =
+        Number(requiresManagerAction(right)) - Number(requiresManagerAction(left))
+      if (actionDelta !== 0) return actionDelta
+
       const priorityDelta =
         reviewStatusPriority(left.status) - reviewStatusPriority(right.status)
       if (priorityDelta !== 0) return priorityDelta
@@ -219,7 +226,7 @@ export function ManagerDashboard() {
       const rightName = getPerson(right.employeeId)?.name ?? ''
       return leftName.localeCompare(rightName)
     })
-  }, [launchedTeamReviews, filters.reviewCycleId, getPerson])
+  }, [launchedTeamReviews, filters.reviewCycleId, getPerson, getCycle])
 
   const reportIds = useMemo(
     () => new Set(directReports.map((person) => person.id)),
@@ -317,16 +324,7 @@ export function ManagerDashboard() {
 
   const tableColumns = useMemo(
     () => [
-      {
-        id: 'employee',
-        header: 'Employee',
-        accessor: 'employeeName',
-        sortable: true,
-        cellRenderer: (value: unknown, row: unknown) =>
-          createTableActionButton(String(value), () =>
-            openEmployeePerformance(String((row as { employeeId: string }).employeeId)),
-          ),
-      },
+      { id: 'employee', header: 'Employee', accessor: 'employeeName', sortable: true },
       { id: 'title', header: 'Title', accessor: 'title', sortable: true },
       { id: 'review', header: 'Review', accessor: 'reviewName', sortable: true },
       {
@@ -370,7 +368,7 @@ export function ManagerDashboard() {
                 createTableIconActionButton(
                   `View review for ${rowData.employeeName}`,
                   'visibility_on',
-                  () => openEmployeeReview(reviewId),
+                  () => openManagerReview(reviewId),
                 ),
               ],
               true,
@@ -393,7 +391,7 @@ export function ManagerDashboard() {
         },
       },
     ],
-    [openEmployeePerformance, openEmployeeReview, openManagerReview],
+    [openManagerReview],
   )
 
   const teamReviewsFilteredEmpty = filteredTeamReviews.length === 0
@@ -450,7 +448,7 @@ export function ManagerDashboard() {
             ? () => openManagerReview(review.id)
             : undefined
         }
-        onDetails={() => openEmployeeReview(review.id)}
+        onDetails={() => openManagerReview(review.id)}
       />
     )
   }

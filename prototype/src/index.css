@@ -484,6 +484,27 @@ modus-wc-rating .modus-wc-rating {
   color: var(--modus-wc-color-primary);
 }
 
+/* Modus only greys read-only textareas in classic themes. */
+.tq-readonly-review modus-wc-textarea textarea.modus-wc-textarea:read-only {
+  background-color: var(--modus-wc-color-base-100);
+  border-color: var(--modus-wc-color-base-200);
+  cursor: default;
+  resize: none;
+}
+
+/* Read-only ratings use `disabled`, which Modus dims to 0.1–0.3 opacity; keep stars legible. */
+.tq-rating-readonly modus-wc-rating .modus-wc-rating .modus-wc-rating-item:disabled {
+  opacity: 0.2 !important;
+  cursor: default;
+}
+
+.tq-rating-readonly
+  modus-wc-rating
+  .modus-wc-rating
+  .modus-wc-rating-item:disabled:is(:checked, [aria-checked='true'], :has(~ *:checked)) {
+  opacity: 1 !important;
+}
+
 .tq-rating-scale-legend {
   display: flex;
   flex-direction: column;

@@ -107,7 +107,7 @@ export function HRAdminDashboard() {
     () => [
       {
         id: 'name',
-        header: 'Cycle',
+        header: 'Review Cycle',
         accessor: 'name',
         sortable: true,
         cellRenderer: (value: unknown, row: unknown) => {

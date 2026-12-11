@@ -56,7 +56,7 @@ function ReviewCard({
   onManagerReview?: (reviewId: string) => void
   viewDetailsOnlyWhenComplete?: boolean
 }) {
-  const { review, cycle, template } = row
+  const { review, cycle } = row
   const needsSelfEval = cycle ? needsEmployeeSelfEval(cycle, review) : review.status === 'self_eval_pending'
   const needsAcknowledgement = review.status === 'acknowledgement_pending'
   const overallRatingLabel = cycle ? reviewOverallRatingLabel(cycle, review) : null
@@ -93,12 +93,6 @@ function ReviewCard({
         </span>
       </div>
       <div className="flex flex-col gap-2">
-        <ModusWcTypography
-          hierarchy="p"
-          size="sm"
-          customClass="text-[var(--modus-wc-color-base-content-low-contrast)]"
-          label={template?.name ?? ''}
-        />
         {cycle && <ReviewScheduleLines cycle={cycle} review={review} />}
         {showEmployeeActions && review.returnedToEmployee ? (
           <ReturnedToEmployeeNotice reviewId={review.id} />
@@ -237,12 +231,19 @@ function sortTodoRows(rows: ReviewRow[]): ReviewRow[] {
   })
 }
 
-function partitionReviews(reviews: ReviewRow[]) {
+/** Employees are done with a review once their self-evaluation is submitted, unless acknowledgment is still owed. */
+function isDoneForAudience(review: PerformanceReview, audience: ReviewsAudience): boolean {
+  if (review.status === 'completed') return true
+  if (audience !== 'self') return false
+  return Boolean(review.selfEval?.completedAt) && review.status !== 'acknowledgement_pending'
+}
+
+function partitionReviews(reviews: ReviewRow[], audience: ReviewsAudience) {
   const todo: ReviewRow[] = []
   const completed: ReviewRow[] = []
 
   for (const row of reviews) {
-    if (row.review.status === 'completed') {
+    if (isDoneForAudience(row.review, audience)) {
       completed.push(row)
     } else {
       todo.push(row)
@@ -314,7 +315,10 @@ export function EmployeeMyReviewsPanel({
   const hasReviewData = reviews.length > 0
   const displayReviews = demoEmptyView && hasReviewData ? [] : reviews
 
-  const { todo, completed } = useMemo(() => partitionReviews(displayReviews), [displayReviews])
+  const { todo, completed } = useMemo(
+    () => partitionReviews(displayReviews, audience),
+    [displayReviews, audience],
+  )
 
   const tabs: ITab[] = useMemo(
     () => [

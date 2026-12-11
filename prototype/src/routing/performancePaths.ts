@@ -260,7 +260,12 @@ export function appStatePatchFromRoute(
 
   const base: Partial<AppState> = {
     view: route.view,
-    selectedCycleId: route.view === 'cycle_details' ? (route.cycleId ?? null) : null,
+    selectedCycleId:
+      route.view === 'cycle_details'
+        ? (route.cycleId ?? null)
+        : route.view === 'employee_details' && routeMatchesAppState(route, state)
+          ? state.selectedCycleId
+          : null,
     editingCycleId: route.view === 'launch_cycle_wizard' ? (route.cycleId ?? null) : null,
     selectedReviewId:
       route.reviewId != null

@@ -1305,6 +1305,24 @@ export const seedCycles: ReviewCycle[] = [
     employeeIds: ['emp-4', 'emp-5', 'emp-6', 'mgr-1'],
   },
   {
+    id: 'cycle-2025-midyear',
+    name: '2025 Mid-Year Review Cycle',
+    description: 'Completed mid-year check-in for the operations team.',
+    createdBy: 'HR Admin',
+    templateId: 'tpl-annual',
+    startDate: '2025-04-01',
+    dueDate: '2025-06-30',
+    includesSelfEvaluation: true,
+    workflow: workflowWithDeadlines(createDefaultWorkflowSteps(), {
+      employee: '2025-05-15',
+      manager: '2025-06-10',
+      acknowledgement: '2025-06-25',
+    }),
+    ratingScale: defaultRatingScale,
+    status: 'completed',
+    employeeIds: [...MGR1_CORE_TEAM_EMPLOYEE_IDS],
+  },
+  {
     id: 'cycle-2026-midyear-draft',
     name: '2026 Mid-Year Review',
     description: 'Draft mid-year check-in for Project Beta — not yet launched.',
@@ -1734,8 +1752,87 @@ const seedReviewsRaw: PerformanceReview[] = [
   },
 ]
 
+const MIDYEAR_2025_ANSWERS: Record<string, { self: Record<string, string>; manager: Record<string, string> }> = {
+  'emp-7': {
+    self: {
+      q1: 'Organized the spring safety stand-down for all crews.',
+      q2: 'Learning the incident reporting process for subcontractors.',
+      q4: 'Launch a daily hazard assessment checklist.',
+    },
+    manager: {
+      q1: 'The stand-down was well attended and well received.',
+      q2: 'Pair with the operations lead on the next two subcontractor incidents.',
+      q4: "Good goal. Let's review a draft of the checklist by August.",
+    },
+  },
+}
+
+const DEFAULT_MIDYEAR_2025_ANSWERS = {
+  self: {
+    q1: 'Kept project deliverables on schedule through the spring workload peak.',
+    q2: 'Documentation for handoffs is still inconsistent.',
+    q3: 'Partnered with scheduling and finance on weekly status reviews.',
+    q4: 'Build stronger reporting and analysis skills.',
+  },
+  manager: {
+    q1: 'Reliable delivery during a busy quarter.',
+    q2: 'Agree — use the shared handoff template for every project.',
+    q3: 'Strong cross-team partner; keep it up.',
+    q4: 'Enroll in the reporting fundamentals course before year end.',
+  },
+}
+
+const MIDYEAR_2025_DOCUMENTS: Record<
+  string,
+  { self: SupportingDocumentAttachment[]; manager: SupportingDocumentAttachment[] }
+> = {
+  'emp-7': {
+    self: [
+      {
+        id: 'doc-midyear-emp-7-standdown',
+        fileName: 'Spring-Safety-Stand-Down-Attendance.pdf',
+        sizeBytes: 318_464,
+        mimeType: 'application/pdf',
+        uploadedAt: '2025-05-12T09:45:00Z',
+      },
+    ],
+    manager: [
+      {
+        id: 'doc-midyear-emp-7-plan',
+        fileName: 'Subcontractor-Incident-Coaching-Plan.docx',
+        sizeBytes: 74_752,
+        mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        uploadedAt: '2025-06-09T14:40:00Z',
+      },
+    ],
+  },
+}
+
+const midyear2025Reviews: PerformanceReview[] = MGR1_CORE_TEAM_EMPLOYEE_IDS.map((employeeId) => {
+  const answers = MIDYEAR_2025_ANSWERS[employeeId] ?? DEFAULT_MIDYEAR_2025_ANSWERS
+  const documents = MIDYEAR_2025_DOCUMENTS[employeeId]
+  return {
+    id: `rev-2025-midyear-${employeeId}`,
+    cycleId: 'cycle-2025-midyear',
+    employeeId,
+    managerId: 'mgr-1',
+    status: 'completed',
+    selfEval: {
+      answers: answers.self,
+      completedAt: '2025-05-12T10:00:00Z',
+      supportingDocuments: documents?.self,
+    },
+    managerReview: {
+      answers: answers.manager,
+      completedAt: '2025-06-09T15:00:00Z',
+      supportingDocuments: documents?.manager,
+    },
+    acknowledgement: { acknowledged: true, completedAt: '2025-06-20T09:30:00Z' },
+  }
+})
+
 export const seedReviews: PerformanceReview[] = enrichReviewsWithOverallRatings(
-  seedReviewsRaw,
+  [...seedReviewsRaw, ...midyear2025Reviews],
   seedCycles,
 )
 

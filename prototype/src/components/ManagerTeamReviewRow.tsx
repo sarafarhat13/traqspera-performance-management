@@ -128,9 +128,12 @@ export function ManagerTeamReviewRow({
           </ModusWcButton>
         )}
         <ReturnReviewToEmployeeAction reviewId={review.id} />
-        <ModusWcButton variant="borderless" color="tertiary" size="sm" onButtonClick={onDetails}>
-          Details
-        </ModusWcButton>
+        {!onStartReview && (
+          <ModusWcButton variant="outlined" color="tertiary" size="sm" onButtonClick={onDetails}>
+            <ModusWcIcon name="visibility_on" size="xs" decorative />
+            View review
+          </ModusWcButton>
+        )}
       </div>
     </div>
   )

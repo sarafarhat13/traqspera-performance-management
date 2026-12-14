@@ -3,8 +3,10 @@ import {
   ModusWcButton,
   ModusWcCard,
   ModusWcIcon,
+  ModusWcSelect,
   ModusWcTypography,
 } from '@trimble-oss/moduswebcomponents-react'
+import { readInputString } from '../utils/modusFormEvents'
 import { usePerformance } from '../context/PerformanceContext'
 import { TraqsperaPageBody, TraqsperaPageHeader } from './TraqsperaPageHeader'
 import { TRAQ_CARD_CLASS } from '../layouts/traqsperaShellConstants'
@@ -40,7 +42,7 @@ import {
   hasManagerReviewDraft,
   needsManagerReview,
 } from '../utils/workflow'
-import type { PerformanceReview, Person, ReviewCycle, ReviewStatus, ReviewTemplate } from '../types'
+import type { PerformanceReview, Person, ReviewCycle, ReviewStatus } from '../types'
 import { resolveManagerDashboardPersonId } from '../utils/managerDashboardContext'
 
 type ManagerDashboardViewMode = 'card' | 'table'
@@ -99,12 +101,10 @@ function buildReviewTableRows(
   reviews: PerformanceReview[],
   getPerson: (id: string) => Person | undefined,
   getCycle: (id: string) => ReviewCycle | undefined,
-  getTemplate: (id: string) => ReviewTemplate | undefined,
 ) {
   return reviews.map((review) => {
     const employee = getPerson(review.employeeId)
     const cycle = getCycle(review.cycleId)
-    const template = cycle ? getTemplate(cycle.templateId) : undefined
     const dueDate = cycle ? getCurrentStageDeadline(cycle, review) : undefined
     const listStatus = cycle ? managerTeamListStatus(review, cycle) : 'pending'
 
@@ -115,7 +115,6 @@ function buildReviewTableRows(
         ? formatEmployeeNameWithCode(employee.name, employee.id)
         : 'Employee',
       title: employee?.title ?? '—',
-      reviewName: template?.name ?? cycle?.name ?? 'Performance review',
       status: review.status,
       listStatus,
       statusLabel: MANAGER_TEAM_LIST_STATUS_LABELS[listStatus],
@@ -136,7 +135,6 @@ export function ManagerDashboard() {
     selectReview,
     getPerson,
     getCycle,
-    getTemplate,
   } = usePerformance()
 
   const managerId = useMemo(
@@ -153,6 +151,7 @@ export function ManagerDashboard() {
   const [filters, setFilters] = useState<DashboardFilters>(() => createDefaultDashboardFilters())
   const [filterFieldsKey, setFilterFieldsKey] = useState(0)
   const [activeQueue, setActiveQueue] = useState<'all' | ManagerTeamQueue>('all')
+  const [selectedCycleId, setSelectedCycleId] = useState<string>()
 
   useEffect(() => {
     if (!isManagerTeamListStatusFilter(filters.status)) {
@@ -163,15 +162,6 @@ export function ManagerDashboard() {
   const directReports = useMemo(
     () => state.people.filter((person) => person.managerId === managerId),
     [state.people, managerId],
-  )
-
-  const managerReviews = useMemo(
-    () =>
-      state.reviews.filter(
-        (review) =>
-          review.managerId === managerId && isLaunchedReviewCycle(getCycle(review.cycleId)),
-      ),
-    [state.reviews, managerId, getCycle],
   )
 
   const launchedTeamReviews = useMemo(() => {
@@ -186,34 +176,30 @@ export function ManagerDashboard() {
 
   const reviewCycleOptions = useMemo(() => {
     const cycleIds = [...new Set(launchedTeamReviews.map((review) => review.cycleId))]
-    const options = cycleIds
+    return cycleIds
       .map((id) => getCycle(id))
       .filter((cycle): cycle is ReviewCycle => Boolean(cycle))
-      .sort((left, right) => left.name.localeCompare(right.name))
+      .sort((left, right) => {
+        const activeDelta = Number(right.status === 'active') - Number(left.status === 'active')
+        if (activeDelta !== 0) return activeDelta
+        return right.startDate.localeCompare(left.startDate)
+      })
       .map((cycle) => ({ label: cycle.name, value: cycle.id }))
-    return [{ label: 'All reviews', value: DASHBOARD_FILTER_ALL }, ...options]
   }, [launchedTeamReviews, getCycle])
 
-  const teamReviews = useMemo(() => {
-    const relevant =
-      filters.reviewCycleId === DASHBOARD_FILTER_ALL
-        ? launchedTeamReviews
-        : launchedTeamReviews.filter((review) => review.cycleId === filters.reviewCycleId)
-    const byEmployee = new Map<string, PerformanceReview>()
+  const activeCycleId = reviewCycleOptions.some((option) => option.value === selectedCycleId)
+    ? selectedCycleId
+    : reviewCycleOptions[0]?.value
 
-    for (const review of relevant) {
-      const existing = byEmployee.get(review.employeeId)
-      if (!existing || reviewStatusPriority(review.status) < reviewStatusPriority(existing.status)) {
-        byEmployee.set(review.employeeId, review)
-      }
-    }
+  const teamReviews = useMemo(() => {
+    const cycleReviews = launchedTeamReviews.filter((review) => review.cycleId === activeCycleId)
 
     const requiresManagerAction = (review: PerformanceReview) => {
       const cycle = getCycle(review.cycleId)
       return cycle ? needsManagerReview(cycle, review) : review.status === 'manager_pending'
     }
 
-    return Array.from(byEmployee.values()).sort((left, right) => {
+    return cycleReviews.sort((left, right) => {
       const actionDelta =
         Number(requiresManagerAction(right)) - Number(requiresManagerAction(left))
       if (actionDelta !== 0) return actionDelta
@@ -226,7 +212,7 @@ export function ManagerDashboard() {
       const rightName = getPerson(right.employeeId)?.name ?? ''
       return leftName.localeCompare(rightName)
     })
-  }, [launchedTeamReviews, filters.reviewCycleId, getPerson, getCycle])
+  }, [launchedTeamReviews, activeCycleId, getPerson, getCycle])
 
   const reportIds = useMemo(
     () => new Set(directReports.map((person) => person.id)),
@@ -260,7 +246,7 @@ export function ManagerDashboard() {
           union: filters.union,
           reviewerId: filters.reviewerId,
           rating: filters.rating,
-          reviewCycleId: filters.reviewCycleId,
+          reviewCycleId: DASHBOARD_FILTER_ALL,
         },
         managerReviewFilterOptions,
       ),
@@ -276,7 +262,6 @@ export function ManagerDashboard() {
       filters.union,
       filters.reviewerId,
       filters.rating,
-      filters.reviewCycleId,
     ],
   )
 
@@ -318,15 +303,14 @@ export function ManagerDashboard() {
   )
 
   const teamTableData = useMemo(
-    () => buildReviewTableRows(filteredTeamReviews, getPerson, getCycle, getTemplate),
-    [filteredTeamReviews, getPerson, getCycle, getTemplate],
+    () => buildReviewTableRows(filteredTeamReviews, getPerson, getCycle),
+    [filteredTeamReviews, getPerson, getCycle],
   )
 
   const tableColumns = useMemo(
     () => [
       { id: 'employee', header: 'Employee', accessor: 'employeeName', sortable: true },
       { id: 'title', header: 'Title', accessor: 'title', sortable: true },
-      { id: 'review', header: 'Review', accessor: 'reviewName', sortable: true },
       {
         id: 'status',
         header: 'Status',
@@ -418,6 +402,12 @@ export function ManagerDashboard() {
 
   const hiddenStatusChips = hiddenStatusChipsForQueue(activeQueue)
 
+  const selectCycle = useCallback((cycleId: string) => {
+    setSelectedCycleId(cycleId)
+    setActiveQueue('all')
+    setFilters((current) => ({ ...current, status: 'all' }))
+  }, [])
+
   const clearFilters = useCallback(() => {
     requestAnimationFrame(() => {
       setFilters(createDefaultDashboardFilters())
@@ -429,7 +419,6 @@ export function ManagerDashboard() {
   const renderReviewRow = (review: PerformanceReview, showPrimaryAction: boolean) => {
     const employee = getPerson(review.employeeId)
     const cycle = getCycle(review.cycleId)
-    const template = cycle ? getTemplate(cycle.templateId) : undefined
 
     return (
       <ManagerTeamReviewRow
@@ -437,7 +426,6 @@ export function ManagerDashboard() {
         review={review}
         employee={employee}
         cycle={cycle}
-        templateName={template?.name ?? cycle?.name ?? 'Performance review'}
         onStartReview={
           showPrimaryAction && (() => {
             const cycle = getCycle(review.cycleId)
@@ -461,6 +449,19 @@ export function ManagerDashboard() {
         leadingActions={
           <ModusWcIcon name="description" size="sm" decorative customClass="text-[#252a2e]" />
         }
+        actions={
+          reviewCycleOptions.length > 0 ? (
+            <div className="w-64 min-w-0">
+              <ModusWcSelect
+                size="sm"
+                label="Review cycle"
+                value={activeCycleId}
+                options={reviewCycleOptions}
+                onInputChange={(e) => selectCycle(readInputString(e as CustomEvent))}
+              />
+            </div>
+          ) : undefined
+        }
       />
 
       <div className="tq-manager-dashboard flex flex-col gap-3">
@@ -471,10 +472,10 @@ export function ManagerDashboard() {
         >
           <PerformanceDashboardKpiCard
             title="Team Members"
-            value={directReports.length}
+            value={teamReviews.length}
             valueTone="primary"
-            metricLabel="Direct reports"
-            footerLabel={`${directReports.length} team member${directReports.length === 1 ? '' : 's'}`}
+            metricLabel="Direct reports in this review"
+            footerLabel={`${teamReviews.length} in this review`}
             status="complete"
             headerIcon="group"
             footerIcon="group"
@@ -555,7 +556,6 @@ export function ManagerDashboard() {
         <PerformanceDashboardFilterBar
           filters={filters}
           counts={reviewCounts}
-          reviewCycleOptions={reviewCycleOptions}
           activeFilterCount={activeFilterCount}
           filterFieldsKey={filterFieldsKey}
           viewMode={viewMode}
@@ -563,7 +563,7 @@ export function ManagerDashboard() {
           showStatusChips={hiddenStatusChips !== 'all'}
           hiddenStatusIds={hiddenStatusChips === 'all' ? undefined : hiddenStatusChips}
           showFilterPanel={false}
-          searchAriaLabel="Search by employee name, review cycle, department, or cost center"
+          searchAriaLabel="Search by employee name, department, or cost center"
           onFiltersChange={updateFilters}
           onClearFilters={clearFilters}
           onViewModeChange={setViewMode}

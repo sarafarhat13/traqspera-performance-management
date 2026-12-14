@@ -58,7 +58,7 @@ export function RatingScaleConfigEditor({
         hierarchy="p"
         size="xs"
         customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
-        label="Managers see these names on each star level. Ratings stay optional at submit time."
+        label="Managers see these names on each star level and must select one before submitting."
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

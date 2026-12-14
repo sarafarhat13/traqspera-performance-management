@@ -224,6 +224,18 @@ export function ManagerReviewForm() {
   const [draftDirty, setDraftDirty] = useState(false)
   const [draftSaveState, setDraftSaveState] = useState<'idle' | 'saving' | 'saved'>('idle')
   const [submitConfirmOpen, setSubmitConfirmOpen] = useState(false)
+  const [showValidation, setShowValidation] = useState(false)
+  const [blockedSubmitCount, setBlockedSubmitCount] = useState(0)
+  const questionsRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (blockedSubmitCount === 0) return
+    const firstInvalid = questionsRef.current?.querySelector<HTMLElement>('[data-invalid="true"]')
+    firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    firstInvalid
+      ?.querySelector<HTMLElement>('textarea, input:not(.modus-wc-rating-hidden)')
+      ?.focus({ preventScroll: true })
+  }, [blockedSubmitCount])
   const closeSubmitConfirm = useCallback(() => setSubmitConfirmOpen(false), [])
   const { requestClose: requestCloseSubmitConfirm } = useModusDialog(
     MANAGER_SUBMIT_CONFIRM_MODAL_ID,
@@ -318,6 +330,7 @@ export function ManagerReviewForm() {
     setSupportingDocuments(review.managerReview?.supportingDocuments ?? [])
     setDraftDirty(false)
     setDraftSaveState('idle')
+    setShowValidation(false)
   }, [review?.id, template, includesRatingScale, review?.managerReview?.supportingDocuments])
 
   if (!review || !template) {
@@ -349,6 +362,29 @@ export function ManagerReviewForm() {
 
   const handleSaveDraft = () => {
     persistDraft()
+  }
+
+  const missingRequiredIds = new Set(
+    template.questions
+      .filter((q) => q.required && !(answers[q.id] ?? '').trim())
+      .map((q) => q.id),
+  )
+  // Templates with no required questions still need at least one answer.
+  const invalidQuestionIds =
+    missingRequiredIds.size === 0 && !hasDraftContent(buildPayload())
+      ? new Set(template.questions.map((q) => q.id))
+      : missingRequiredIds
+  const ratingMissing = includesRatingScale && Boolean(ratingScale) && overallRating <= 0
+  const submitBlocked = invalidQuestionIds.size > 0 || ratingMissing
+
+  const handleSubmitClick = () => {
+    if (submitBlocked) {
+      setShowValidation(true)
+      setBlockedSubmitCount((count) => count + 1)
+      return
+    }
+    setShowValidation(false)
+    setSubmitConfirmOpen(true)
   }
 
   const submittedAt = review.managerReview?.savedAt ?? new Date().toISOString()
@@ -433,7 +469,7 @@ export function ManagerReviewForm() {
                 aria-live="polite"
               />
 
-              <div className="flex flex-col gap-6">
+              <div ref={questionsRef} className="flex flex-col gap-6">
                 {template.questions.map((q, index) => (
                   <div key={q.id} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                     <div className="flex flex-col gap-2 rounded-lg bg-[var(--modus-wc-color-base-100)] p-3">
@@ -445,7 +481,10 @@ export function ManagerReviewForm() {
                         label={review.selfEval?.answers?.[q.id] ?? 'Not submitted'}
                       />
                     </div>
-                    <div className="flex flex-col gap-2">
+                    <div
+                      className="flex flex-col gap-2"
+                      data-invalid={showValidation && invalidQuestionIds.has(q.id) ? 'true' : undefined}
+                    >
                       <ModusWcTypography
                         hierarchy="p"
                         size="sm"
@@ -455,6 +494,12 @@ export function ManagerReviewForm() {
                       <ModusWcTextarea
                         rows={3}
                         value={answers[q.id] ?? ''}
+                        required={q.required}
+                        feedback={
+                          showValidation && invalidQuestionIds.has(q.id)
+                            ? { level: 'error', message: 'Manager feedback is required.' }
+                            : undefined
+                        }
                         aria-label={`Manager feedback for ${q.label}`}
                         onInputChange={(e) => {
                           markDirty()
@@ -491,14 +536,17 @@ export function ManagerReviewForm() {
                 {includesRatingScale && ratingScale ? (
                   <>
                     <ModusWcDivider />
-                    <PerformanceRatingScaleField
-                      ratingScale={ratingScale}
-                      value={overallRating}
-                      onChange={(value) => {
-                        markDirty()
-                        setOverallRating(value)
-                      }}
-                    />
+                    <div data-invalid={showValidation && ratingMissing ? 'true' : undefined}>
+                      <PerformanceRatingScaleField
+                        ratingScale={ratingScale}
+                        value={overallRating}
+                        error={showValidation && ratingMissing ? 'Overall rating is required.' : undefined}
+                        onChange={(value) => {
+                          markDirty()
+                          setOverallRating(value)
+                        }}
+                      />
+                    </div>
                   </>
                 ) : null}
               </div>
@@ -527,7 +575,7 @@ export function ManagerReviewForm() {
                     variant="filled"
                     color="primary"
                     size="sm"
-                    onButtonClick={() => setSubmitConfirmOpen(true)}
+                    onButtonClick={handleSubmitClick}
                   >
                     <ModusWcIcon name="paper_plane" size="xs" decorative />
                     Submit Review

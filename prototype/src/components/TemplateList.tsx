@@ -296,7 +296,7 @@ export function TemplateList() {
           <ModusWcTypography
             hierarchy="p"
             size="sm"
-            label={`Archive ${archiveTarget?.name ?? 'this template'}? It will move to Archived templates and will not appear when launching new review cycles. You can restore it later from the Archived tab.`}
+            label={`Archive ${archiveTarget?.name ?? 'this template'}? It will move to Archived Templates and will not appear when launching new review cycles. You can restore it later from the Archived tab.`}
           />
         </div>
         <div slot="footer" className="flex w-full flex-wrap justify-end gap-2">

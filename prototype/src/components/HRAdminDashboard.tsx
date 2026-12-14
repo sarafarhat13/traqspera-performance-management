@@ -212,6 +212,7 @@ export function HRAdminDashboard() {
         <div className="flex flex-col gap-3">
           <div className="flex min-w-0 items-center gap-2">
             <ModusWcIcon name="clipboard" decorative />
+            <ModusWcTypography hierarchy="h4" size="md" weight="semibold" label="Review Cycles" />
           </div>
 
           <PerformanceDashboardFilterBar

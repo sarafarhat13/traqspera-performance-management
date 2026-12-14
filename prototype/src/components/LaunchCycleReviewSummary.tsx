@@ -236,10 +236,10 @@ export function LaunchCycleReviewSummary({
   }${employeeCountLabel} will be notified when the review cycle begins.`
   const lastDeadline = timelineRows.at(-1)?.deadline
   const isParallelKickoff = timelineRows.some((row) => row.parallelSteps)
-  const phaseCount = timelineRows.reduce((total, row) => total + (row.parallelSteps?.length ?? 1), 0)
-  const stepCountLabel = `${isParallelKickoff ? 'Parallel kickoff' : 'Sequential'} · ${
-    phaseCount === 1 ? '1 phase' : `${phaseCount} phases`
-  }`
+  const stageCount = timelineRows.length
+  const stepCountLabel = isParallelKickoff
+    ? `Parallel kickoff · ${stageCount === 1 ? '1 phase' : `${stageCount} phases`}`
+    : `Sequential · ${stageCount === 1 ? '1 phase' : `${stageCount} phases`}`
   const groupCountLabel =
     attachedGroups.length === 1 ? '1 group' : `${attachedGroups.length} groups`
 

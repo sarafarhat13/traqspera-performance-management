@@ -73,9 +73,8 @@ function PlaceholderTab({ title }: { title: string }) {
 
 
 function tabFromMobileSection(section: EmployeeMobileHubSection): EmployeeDetailsTab {
-  if (section === 'my_earnings' || section === 'direct_deposits') {
-    return 'additional'
-  }
+  if (section === 'direct_deposits') return 'additional'
+  if (section === 'my_earnings') return 'my_earnings'
   return section
 }
 

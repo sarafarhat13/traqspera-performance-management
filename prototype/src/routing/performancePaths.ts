@@ -12,6 +12,7 @@ export type PerformanceRouteState = {
 
 const TAB_TO_SLUG: Record<EmployeeDetailsTab, string> = {
   personal: 'personal',
+  my_earnings: 'earnings',
   emergency_contact: 'emergency-contact',
   certifications: 'certifications',
   my_hours: 'hours',
@@ -46,8 +47,10 @@ export function buildPerformancePath(state: AppState): string {
   const { view } = state
 
   switch (view) {
-    case 'hr_dashboard':
+    case 'home':
       return '/'
+    case 'hr_dashboard':
+      return '/performance'
     case 'cycle_details': {
       const id = state.selectedCycleId
       return id ? `/cycles/${encodeURIComponent(id)}` : '/'
@@ -113,10 +116,14 @@ export function parsePerformancePath(pathname: string, search: string): Performa
   const params = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search)
 
   if (segments.length === 0) {
-    return { view: 'hr_dashboard' }
+    return { view: 'home' }
   }
 
   const [root, ...rest] = segments
+
+  if (root === 'performance' && rest.length === 0) {
+    return { view: 'hr_dashboard' }
+  }
 
   if (root === 'cycles') {
     if (rest.length === 1) {

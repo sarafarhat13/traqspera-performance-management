@@ -12,6 +12,7 @@ import {
   FileText,
   Grid3x3,
   HelpCircle,
+  Home,
   Settings,
   Shield,
   User,
@@ -52,6 +53,7 @@ const PERFORMANCE_NAV_CHILDREN: NavChild[] = [
 ]
 
 const NAV_SECTIONS: NavSection[] = [
+  { key: 'home', label: 'Home', icon: <Home size={16} />, page: 'home' },
   {
     key: 'my_info',
     label: 'My Info',
@@ -81,9 +83,11 @@ const NAV_SECTIONS: NavSection[] = [
 
 function TopBar({
   onMenuClick,
+  onHomeClick,
   minimalChrome = false,
 }: {
   onMenuClick?: () => void
+  onHomeClick?: () => void
   minimalChrome?: boolean
 }) {
   const [tenant, setTenant] = useState('enterprise')
@@ -105,12 +109,17 @@ function TopBar({
           <AlignJustify size={16} />
         </button>
       )}
-      <div className="flex items-center gap-[7px] mr-[16px]">
+      <button
+        type="button"
+        onClick={onHomeClick}
+        className="flex items-center gap-[7px] mr-[16px] rounded-[4px] hover:bg-[#f1f1f6] transition-colors"
+        aria-label="Home"
+      >
         <div className="flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-[4px] bg-[#0d3560]">
           <span className="text-[11px] font-black text-white">T</span>
         </div>
         <span className="text-[14px] font-bold text-[#0d3560] whitespace-nowrap">Traqspera</span>
-      </div>
+      </button>
       <ModusWcSelect
         aria-label="Tenant"
         size="sm"
@@ -402,6 +411,7 @@ export function TraqsperaShell({
       <TopBar
         minimalChrome={minimalChrome}
         onMenuClick={() => setNavCollapsed((v) => !v)}
+        onHomeClick={() => onNavigate('home')}
       />
       {showSideNav && (
         <NavSidebar
@@ -436,7 +446,10 @@ export function TraqsperaShell({
           height: `calc(100vh - ${TOP_BAR_H}px)`,
         }}
       >
-        {minimalChrome || PERFORMANCE_PAGES.has(activePage) || MY_INFO_PAGES.has(activePage)
+        {minimalChrome ||
+        activePage === 'home' ||
+        PERFORMANCE_PAGES.has(activePage) ||
+        MY_INFO_PAGES.has(activePage)
           ? children
           : <PlaceholderPage title={navPageToTitle(activePage)} />}
       </div>

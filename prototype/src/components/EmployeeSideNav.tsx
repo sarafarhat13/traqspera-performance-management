@@ -14,6 +14,8 @@ const DETAIL_TABS: {
   icon: string
 }[] = [
   { id: 'personal', label: 'Personal & Employment Info', icon: 'user_account' },
+  { id: 'my_earnings', label: 'Earnings', icon: 'invoice' },
+  { id: 'my_hours', label: 'My Hours', icon: 'clock' },
   { id: 'emergency_contact', label: 'Emergency Contact', icon: 'contacts' },
   { id: 'certifications', label: 'Certifications', icon: 'certificate' },
   { id: 'time_off_balance', label: 'Time Off Balance', icon: 'time_off_work' },

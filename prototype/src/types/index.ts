@@ -15,6 +15,7 @@ export type CycleStatus = 'draft' | 'active' | 'completed'
 
 export type EmployeeDetailsTab =
   | 'personal'
+  | 'my_earnings'
   | 'emergency_contact'
   | 'certifications'
   | 'my_hours'
@@ -24,6 +25,7 @@ export type EmployeeDetailsTab =
   | 'history'
 
 export type ViewId =
+  | 'home'
   | 'hr_dashboard'
   | 'cycle_details'
   | 'employee_details'

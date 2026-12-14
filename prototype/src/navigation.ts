@@ -39,6 +39,8 @@ export function navPageFromView(
 ): TraqsperaNavPage {
   const { selectedPersonId, activePersonId, employeeDetailsTab, selectedCycleId } = options ?? {}
 
+  if (view === 'home') return 'home'
+
   if (
     view === 'employee_details' &&
     selectedPersonId &&
@@ -74,6 +76,8 @@ export function navPageFromView(
 }
 
 export function navTargetFromNavPage(page: TraqsperaNavPage, activePersonId: string): NavTarget | null {
+  if (page === 'home') return { view: 'home' }
+
   if (MY_INFO_PAGES.has(page)) {
     return {
       view: 'employee_details',

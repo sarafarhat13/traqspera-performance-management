@@ -12,11 +12,20 @@ import { ReviewGroupsAdmin } from './ReviewGroupsAdmin'
 import { CycleDetailView } from './CycleDetailView'
 import { EmployeeDetails } from './EmployeeDetails'
 import { PerformanceReviewDetails } from './PerformanceReviewDetails'
+import { HomePage } from './HomePage'
 
-export function PerformanceViewRouter({ myPerformanceVisit = 0 }: { myPerformanceVisit?: number }) {
+export function PerformanceViewRouter({
+  myPerformanceVisit = 0,
+  onOpenDocuments,
+}: {
+  myPerformanceVisit?: number
+  onOpenDocuments?: () => void
+}) {
   const { state } = usePerformance()
 
   switch (state.view) {
+    case 'home':
+      return <HomePage onOpenDocuments={onOpenDocuments} />
     case 'hr_dashboard':
       return <HRAdminDashboard />
     case 'cycle_details':

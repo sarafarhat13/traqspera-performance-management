@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { PerformanceProvider, usePerformance } from './context/PerformanceContext'
 import { TraqsperaShell } from './layouts/TraqsperaShell'
 import { PerformanceViewRouter } from './components/PerformanceViewRouter'
 import { navPageFromView, navTargetFromNavPage } from './navigation'
-import type { TraqsperaNavPage } from './layouts/traqsperaShellConstants'
+import { PLACEHOLDER_NAV_PAGES, type TraqsperaNavPage } from './layouts/traqsperaShellConstants'
 import { PerformanceRouterShell } from './routing/PerformanceRouterShell'
 import { PerformanceUrlSync } from './routing/PerformanceUrlSync'
 import { SubmitToastProvider } from './components/SubmitToast'
@@ -28,8 +28,15 @@ function PerformanceApp() {
     setActivePersonId,
   } = usePerformance()
   const [myPerformanceVisit, setMyPerformanceVisit] = useState(0)
+  const [shellPage, setShellPage] = useState<TraqsperaNavPage | null>(null)
 
-  const activeNavPage = navPageFromView(state.view, {
+  useEffect(() => {
+    setShellPage(null)
+  }, [state.view])
+
+  const activeNavPage =
+    shellPage ??
+    navPageFromView(state.view, {
     selectedPersonId: state.selectedPersonId,
     activePersonId: state.activePersonId,
     employeeDetailsTab: state.employeeDetailsTab,
@@ -37,6 +44,13 @@ function PerformanceApp() {
   })
 
   const handleNavigate = (page: TraqsperaNavPage) => {
+    if (PLACEHOLDER_NAV_PAGES.has(page)) {
+      setShellPage(page)
+      return
+    }
+
+    setShellPage(null)
+
     if (page === 'my_info_performance') {
       openMyPerformance()
       setMyPerformanceVisit((visit) => visit + 1)
@@ -80,7 +94,10 @@ function PerformanceApp() {
       }
       fullScreenContent={employeeMobileOwnView}
     >
-      <PerformanceViewRouter myPerformanceVisit={myPerformanceVisit} />
+      <PerformanceViewRouter
+        myPerformanceVisit={myPerformanceVisit}
+        onOpenDocuments={() => handleNavigate('documents')}
+      />
     </TraqsperaShell>
   )
 }

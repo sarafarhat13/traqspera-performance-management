@@ -458,7 +458,7 @@ export function PerformanceProvider({
   const [state, setState] = useState<AppState>(() => ({
     activePersonId:
       currentUserPersonId ?? persisted.activePersonId ?? DEFAULT_ACTIVE_PERSON_ID,
-    view: initialView ?? 'hr_dashboard',
+    view: initialView ?? 'home',
     selectedTemplateId: null,
     selectedCycleId: null,
     selectedPersonId: null,

@@ -122,7 +122,7 @@ function ReadOnlyReviewCard({
             />
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div className="flex flex-col gap-1">
-                <ModusWcTypography hierarchy="p" size="xs" weight="semibold" customClass="!m-0" label="Employee response" />
+                <ModusWcTypography hierarchy="p" size="xs" weight="semibold" customClass="!m-0" label="Employee Response" />
                 <ModusWcTextarea
                   rows={3}
                   readonly
@@ -132,7 +132,7 @@ function ReadOnlyReviewCard({
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <ModusWcTypography hierarchy="p" size="xs" weight="semibold" customClass="!m-0" label="Manager feedback" />
+                <ModusWcTypography hierarchy="p" size="xs" weight="semibold" customClass="!m-0" label="Manager Feedback" />
                 <ModusWcTextarea
                   rows={3}
                   readonly
@@ -437,7 +437,7 @@ export function ManagerReviewForm() {
                 {template.questions.map((q, index) => (
                   <div key={q.id} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                     <div className="flex flex-col gap-2 rounded-lg bg-[var(--modus-wc-color-base-100)] p-3">
-                      <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Employee response" />
+                      <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Employee Response" />
                       <ModusWcTypography hierarchy="p" size="sm" weight="semibold" label={q.label} />
                       <ModusWcTypography
                         hierarchy="p"

@@ -248,7 +248,7 @@ export function CreateTemplateForm({
                 />
                 <div className="tq-create-template-question__options">
                   <ModusWcCheckbox
-                    label="This question is required"
+                    label="This Question Is Required"
                     size="sm"
                     disabled={readOnly}
                     value={q.required}

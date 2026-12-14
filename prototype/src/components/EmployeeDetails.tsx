@@ -420,7 +420,7 @@ export function EmployeeDetails({ myPerformanceVisit = 0 }: { myPerformanceVisit
               <InfoField label="Postal/Zip Code" value="98115" />
               <div className="hidden lg:block" aria-hidden />
               <InfoField label="Primary Phone" value="206-589-5874" />
-              <InfoField label="Secondary phone" value="206-548-5789" />
+              <InfoField label="Secondary Phone" value="206-548-5789" />
             </div>
           </SectionCard>
 

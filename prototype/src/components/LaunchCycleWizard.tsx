@@ -846,7 +846,7 @@ export function LaunchCycleWizard() {
 
               <ModusWcTextInput
                 size="sm"
-                label="Search templates"
+                label="Search Templates"
                 includeSearch
                 placeholder="Search by template name or description"
                 aria-label="Search templates by name or description"

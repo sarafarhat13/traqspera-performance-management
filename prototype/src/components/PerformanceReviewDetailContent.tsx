@@ -190,7 +190,7 @@ export function PerformanceReviewDetailContent({
                         hierarchy="p"
                         size="sm"
                         weight="semibold"
-                        label="Overall performance rating"
+                        label="Overall Performance Rating"
                       />
                       <ModusWcTypography
                         hierarchy="p"

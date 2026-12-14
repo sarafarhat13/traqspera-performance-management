@@ -277,7 +277,7 @@ export function LaunchCycleReviewSummary({
                   size="xs"
                   weight="semibold"
                   customClass="text-[var(--modus-wc-color-base-content-low-contrast)]"
-                  label="Participant email message"
+                  label="Participant Email Message"
                 />
                 <ModusWcTypography
                   hierarchy="p"

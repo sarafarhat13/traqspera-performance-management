@@ -274,7 +274,7 @@ export function PerformanceDashboardFilterBar({
             {costCenterOptions ? (
               <ModusWcSelect
                 size="sm"
-                label="Cost center"
+                label="Cost Center"
                 value={filters.costCenter}
                 options={costCenterOptions}
                 onInputChange={(e) =>

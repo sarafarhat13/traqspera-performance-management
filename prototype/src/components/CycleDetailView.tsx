@@ -591,7 +591,7 @@ export function CycleDetailView() {
             {cycle.status === 'active' || cycle.status === 'draft' ? (
               <>
                 <ModusWcTextInput
-                  label="Review cycle name"
+                  label="Review Cycle Name"
                   size="sm"
                   required
                   value={draftName}
@@ -713,11 +713,11 @@ export function CycleDetailView() {
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Created by" />
+              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Created By" />
               <ModusWcTypography hierarchy="p" size="sm" label={cycle.createdBy ?? 'HR Admin'} />
             </div>
             <div>
-              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Start date" />
+              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Start Date" />
               <ModusWcTypography
                 hierarchy="p"
                 size="sm"
@@ -729,7 +729,7 @@ export function CycleDetailView() {
               />
             </div>
             <div>
-              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="End date" />
+              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="End Date" />
               <ModusWcTypography
                 hierarchy="p"
                 size="sm"

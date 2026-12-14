@@ -151,10 +151,10 @@ export function UnassignedEmployeesModal({
               <>
                 <ModusWcCard bordered padding="compact" customClass={TRAQ_CARD_CLASS}>
                   <div className="flex flex-col gap-3">
-                    <ModusWcTypography hierarchy="p" size="sm" weight="semibold" label="Assign selected" />
+                    <ModusWcTypography hierarchy="p" size="sm" weight="semibold" label="Assign Selected" />
                     <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                       <ModusWcSelect
-                        label="Review group"
+                        label="Review Group"
                         size="sm"
                         value={groupId}
                         options={groupOptions}
@@ -164,7 +164,7 @@ export function UnassignedEmployeesModal({
                         }}
                       />
                       <ModusWcSelect
-                        label="Review cycle"
+                        label="Review Cycle"
                         size="sm"
                         value={cycleId}
                         options={cycleOptions}

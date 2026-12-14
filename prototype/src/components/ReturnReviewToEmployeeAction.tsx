@@ -123,7 +123,7 @@ export function ReturnReviewToEmployeeAction({
                 hierarchy="p"
                 size="sm"
                 weight="semibold"
-                label="Send back to"
+                label="Send Back to"
               />
               <div className="flex flex-col gap-2">
                 <ModusWcRadio

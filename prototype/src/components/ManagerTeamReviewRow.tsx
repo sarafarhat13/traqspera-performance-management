@@ -29,7 +29,6 @@ type ManagerTeamReviewRowProps = {
   review: PerformanceReview
   employee?: Person
   cycle?: ReviewCycle
-  templateName: string
   onStartReview?: () => void
   onDetails: () => void
 }
@@ -38,7 +37,6 @@ export function ManagerTeamReviewRow({
   review,
   employee,
   cycle,
-  templateName,
   onStartReview,
   onDetails,
 }: ManagerTeamReviewRowProps) {
@@ -74,7 +72,7 @@ export function ManagerTeamReviewRow({
             hierarchy="p"
             size="sm"
             customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
-            label={`${employee?.title ?? 'Employee'} • ${templateName}`}
+            label={employee?.title ?? 'Employee'}
           />
           {cycle ? <ReviewOverallRatingInline cycle={cycle} review={review} /> : null}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">

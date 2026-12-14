@@ -651,7 +651,7 @@ export type WorkflowReviewStage =
 
 export const WORKFLOW_REVIEW_STAGE_LABELS: Record<WorkflowReviewStage | 'complete', string> = {
   not_started: 'Not started',
-  employee_review: 'Employee review',
+  employee_review: 'Employee Review',
   manager_review: 'Manager Review',
   employee_acknowledgment: 'Employee Acknowledgment',
   complete: 'Complete',

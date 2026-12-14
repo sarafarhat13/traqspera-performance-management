@@ -505,6 +505,10 @@ modus-wc-rating .modus-wc-rating {
   opacity: 1 !important;
 }
 
+.tq-rating-field--invalid {
+  border-color: var(--modus-wc-color-error);
+}
+
 .tq-rating-scale-legend {
   display: flex;
   flex-direction: column;

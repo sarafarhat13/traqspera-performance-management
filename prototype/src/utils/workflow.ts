@@ -65,7 +65,7 @@ export const WORKFLOW_STEP_META: Record<
 export const RATING_SCALE_STEP_META = {
   title: 'Performance rating scale',
   description:
-    'Managers may assign an overall rating during evaluation. Ratings are optional even when enabled.',
+    'Managers assign an overall rating during evaluation and must select one before submitting.',
   icon: 'bar_graph',
   flowBulletClass: 'tq-workflow-flow__bullet--primary',
 }
@@ -246,7 +246,7 @@ export function getWorkflowFlowSummaryItems(
 
   if (kickoffMode === 'parallel' && employee && manager) {
     const managerPart = workflowIncludesManagerRatingScale(workflow)
-      ? `${WORKFLOW_STEP_LABELS.manager} with optional rating`
+      ? `${WORKFLOW_STEP_LABELS.manager} with rating`
       : WORKFLOW_STEP_LABELS.manager
     const items: WorkflowFlowSummaryItem[] = [
       {
@@ -278,14 +278,14 @@ export function workflowIncludesManagerRatingScale(workflow: WorkflowStep[]): bo
   return workflow.some((s) => s.enabled && s.type === 'rating_scale')
 }
 
-/** Flow summary / timeline label for a step (folds optional rating into manager). */
+/** Flow summary / timeline label for a step (folds the rating step into manager). */
 export function workflowFlowStepLabel(
   workflow: WorkflowStep[],
   step: WorkflowStep,
   ratingScaleMax = 5,
 ): string {
   if (step.type === 'manager' && workflowIncludesManagerRatingScale(workflow)) {
-    return `${WORKFLOW_STEP_LABELS.manager} (optional ${ratingScaleMax}-point rating)`
+    return `${WORKFLOW_STEP_LABELS.manager} (${ratingScaleMax}-point rating)`
   }
   return WORKFLOW_STEP_LABELS[step.type]
 }

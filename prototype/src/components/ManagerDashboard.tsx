@@ -585,7 +585,7 @@ export function ManagerDashboard() {
             {activeFilterCount > 0 && teamReviews.length > 0 && (
               <div className="mt-1">
                 <ModusWcButton variant="outlined" color="tertiary" size="sm" onButtonClick={clearFilters}>
-                  Clear filters
+                  Clear Filters
                 </ModusWcButton>
               </div>
             )}

@@ -984,7 +984,7 @@ export function LaunchCycleWizard() {
                 onButtonClick={() => setParticipantPickerOpen(true)}
               >
                 <ModusWcIcon name="add" size="xs" decorative />
-                Add employees
+                Add Employees
               </ModusWcButton>
             </div>
             <div className="flex flex-col gap-3">
@@ -1006,7 +1006,7 @@ export function LaunchCycleWizard() {
                   onButtonClick={() => setParticipantPickerOpen(true)}
                 >
                   <ModusWcIcon name="add" size="xs" decorative />
-                  Add employees
+                  Add Employees
                 </ModusWcButton>
               </div>
               <div className="flex flex-col gap-2" hidden={derivedParticipantIds.length === 0}>

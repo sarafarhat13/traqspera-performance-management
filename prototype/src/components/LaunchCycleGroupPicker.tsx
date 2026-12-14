@@ -99,7 +99,7 @@ export function LaunchCycleGroupPicker({
             disabled={groups.length === 0}
             onButtonClick={onAttachAll}
           >
-            Select all groups
+            Select All Groups
           </ModusWcButton>
           <ModusWcButton
             variant="borderless"
@@ -108,11 +108,11 @@ export function LaunchCycleGroupPicker({
             disabled={attachedGroupIds.length === 0}
             onButtonClick={onClearAll}
           >
-            Clear selection
+            Clear Selection
           </ModusWcButton>
           <ModusWcButton variant="outlined" color="tertiary" size="xs" onButtonClick={onCreateGroup}>
             <ModusWcIcon name="add" size="xs" decorative />
-            Create group
+            Create Group
           </ModusWcButton>
         </div>
       </div>

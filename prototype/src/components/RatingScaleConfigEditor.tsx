@@ -71,7 +71,7 @@ export function RatingScaleConfigEditor({
         />
         <div className="flex items-end justify-start sm:justify-end">
           <ModusWcButton variant="outlined" color="tertiary" size="sm" onButtonClick={handleReset}>
-            Reset labels to defaults
+            Reset Labels to Defaults
           </ModusWcButton>
         </div>
       </div>

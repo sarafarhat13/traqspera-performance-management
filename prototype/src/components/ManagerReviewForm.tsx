@@ -521,7 +521,7 @@ export function ManagerReviewForm() {
                     disabled={draftSaveState === 'saving'}
                     onButtonClick={handleSaveDraft}
                   >
-                    Save draft
+                    Save Draft
                   </ModusWcButton>
                   <ModusWcButton
                     variant="filled"
@@ -530,7 +530,7 @@ export function ManagerReviewForm() {
                     onButtonClick={() => setSubmitConfirmOpen(true)}
                   >
                     <ModusWcIcon name="paper_plane" size="xs" decorative />
-                    Submit review
+                    Submit Review
                   </ModusWcButton>
                 </div>
               </div>

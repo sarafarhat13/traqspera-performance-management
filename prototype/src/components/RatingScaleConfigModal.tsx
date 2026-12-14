@@ -61,7 +61,7 @@ export function RatingScaleConfigModal({
           disabled={!canSave}
           onButtonClick={handleSave}
         >
-          Save rating scale
+          Save Rating Scale
         </ModusWcButton>
       </div>
     </ModusWcModal>

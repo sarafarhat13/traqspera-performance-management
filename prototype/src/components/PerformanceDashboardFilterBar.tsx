@@ -335,7 +335,7 @@ export function PerformanceDashboardFilterBar({
               disabled={activeFilterCount === 0}
               onButtonClick={onClearFilters}
             >
-              Clear all filters
+              Clear All Filters
             </ModusWcButton>
           </div>
         </div>

@@ -242,7 +242,7 @@ export function HRAdminDashboard() {
               {activeFilterCount > 0 && (
                 <div className="mt-3">
                   <ModusWcButton variant="outlined" color="tertiary" size="sm" onButtonClick={clearFilters}>
-                    Clear filters
+                    Clear Filters
                   </ModusWcButton>
                 </div>
               )}

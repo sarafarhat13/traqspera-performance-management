@@ -120,7 +120,7 @@ export function SupportingDocumentsSection({
           customClass="self-start"
           onButtonClick={() => onDocumentsChange([])}
         >
-          Clear all attachments
+          Clear All Attachments
         </ModusWcButton>
       ) : null}
     </section>

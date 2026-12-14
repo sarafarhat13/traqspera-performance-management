@@ -111,7 +111,7 @@ export function ReviewCycleCompleteModal({
           onButtonClick={confirmCloseCycle}
         >
           <ModusWcIcon name="check_circle" size="xs" decorative />
-          Complete cycle
+          Complete Cycle
         </ModusWcButton>
       </div>
     </ModusWcModal>

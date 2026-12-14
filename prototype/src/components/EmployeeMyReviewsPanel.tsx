@@ -136,7 +136,7 @@ function ReviewCard({
               onButtonClick={() => onManagerReview?.(review.id)}
             >
               <ModusWcIcon name="pencil" size="xs" decorative />
-              Complete review
+              Complete Review
             </ModusWcButton>
           ) : null}
           {canViewDetails ? (

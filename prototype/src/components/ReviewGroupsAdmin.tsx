@@ -217,7 +217,7 @@ export function ReviewGroupsAdmin() {
         actions={
           <ModusWcButton variant="filled" color="primary" size="sm" onButtonClick={openCreate}>
             <ModusWcIcon name="add" size="xs" decorative />
-            Create group
+            Create Group
           </ModusWcButton>
         }
       />
@@ -341,7 +341,7 @@ export function ReviewGroupsAdmin() {
         modalId={GROUP_FORM_MODAL_ID}
         open={formOpen}
         title={isEditingExisting ? 'Edit review group' : 'Create review group'}
-        submitLabel="Save group"
+        submitLabel="Save Group"
         people={state.people}
         initial={formInitial}
         onClose={() => {

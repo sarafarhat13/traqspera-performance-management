@@ -36,7 +36,7 @@ export function EmployeeMobileShell({
           onButtonClick={() => onLayoutModeChange('desktop')}
         >
           <Monitor size={14} aria-hidden />
-          Desktop view
+          Desktop View
         </ModusWcButton>
       </div>
 

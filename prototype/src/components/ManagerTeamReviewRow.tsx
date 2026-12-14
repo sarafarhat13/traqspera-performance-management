@@ -131,7 +131,7 @@ export function ManagerTeamReviewRow({
         {!onStartReview && (
           <ModusWcButton variant="outlined" color="tertiary" size="sm" onButtonClick={onDetails}>
             <ModusWcIcon name="visibility_on" size="xs" decorative />
-            View review
+            View Review
           </ModusWcButton>
         )}
       </div>

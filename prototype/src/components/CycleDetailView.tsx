@@ -573,7 +573,7 @@ export function CycleDetailView() {
                 onButtonClick={openCompleteCycleModal}
               >
                 <ModusWcIcon name="check_circle" size="xs" decorative />
-                Complete cycle
+                Complete Cycle
               </ModusWcButton>
             ) : undefined
           }
@@ -681,7 +681,7 @@ export function CycleDetailView() {
               onButtonClick={handleSaveCycleEdit}
             >
               <ModusWcIcon name="save" size="xs" decorative />
-              Save changes
+              Save Changes
             </ModusWcButton>
           </div>
         </ModusWcModal>
@@ -899,7 +899,7 @@ export function CycleDetailView() {
                 />
                 {activeFilterCount > 0 && (
                   <ModusWcButton variant="outlined" color="tertiary" size="sm" onButtonClick={clearFilters}>
-                    Clear filters
+                    Clear Filters
                   </ModusWcButton>
                 )}
               </div>

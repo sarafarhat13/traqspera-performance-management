@@ -330,7 +330,7 @@ export function ManagerDashboard() {
       },
       {
         id: 'process',
-        header: 'Process',
+        header: 'Last Update',
         accessor: 'processLabel',
         sortable: true,
       },

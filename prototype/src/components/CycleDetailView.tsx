@@ -351,7 +351,7 @@ export function CycleDetailView() {
               message:
                 editKickoffMode === 'parallel' && type === 'acknowledgement'
                   ? `Must be on or after ${formatDate(orderMin!)} (the evaluation due date).`
-                  : `Must be on or after ${formatDate(orderMin!)} (previous step due date).`,
+                  : `Must be on or after ${formatDate(orderMin!)} (previous phase due date).`,
             }
           : undefined
     const minCandidates = [cycleEditStartDate, orderMin].filter((value): value is string =>
@@ -487,7 +487,7 @@ export function CycleDetailView() {
       },
       {
         id: 'stageDue',
-        header: 'Current stage due',
+        header: 'Next due',
         accessor: 'id',
         sortable: false,
         cellRenderer: (_v: unknown, row: unknown) => {
@@ -604,7 +604,7 @@ export function CycleDetailView() {
                   label={
                     editKickoffMode === 'parallel'
                       ? 'Parallel workflows use the same due date for self-evaluation and manager review. Acknowledgment must be on or after that date.'
-                      : 'Sequential — each due date must be on or after the previous step.'
+                      : 'Sequential — each due date must be on or after the previous phase.'
                   }
                 />
                 {(['employee', 'manager', 'acknowledgement'] as const).map((type) => {
@@ -655,7 +655,7 @@ export function CycleDetailView() {
                         ? 'Self-evaluation and manager review must use the same due date.'
                         : editKickoffMode === 'parallel'
                           ? 'Acknowledgment must be on or after the evaluation due date.'
-                          : 'Each due date must be on or after the previous step.'
+                          : 'Each due date must be on or after the previous phase.'
                     }
                   />
                 )}
@@ -895,7 +895,7 @@ export function CycleDetailView() {
                   hierarchy="p"
                   size="sm"
                   customClass="text-[var(--modus-wc-color-base-content-low-contrast)]"
-                  label="No employees match the current filters. Try adjusting search, status, department, rating, or workflow stage."
+                  label="No employees match the current filters. Try adjusting search, status, department, rating, or phase."
                 />
                 {activeFilterCount > 0 && (
                   <ModusWcButton variant="outlined" color="tertiary" size="sm" onButtonClick={clearFilters}>

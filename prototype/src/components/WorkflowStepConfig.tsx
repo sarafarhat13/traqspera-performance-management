@@ -97,7 +97,7 @@ export function WorkflowStepConfig({
       feedback: invalid
         ? {
             level: 'error' as const,
-            message: `Must be on or after ${formatDate(min!)} (previous step due date).`,
+            message: `Must be on or after ${formatDate(min!)} (previous phase due date).`,
           }
         : undefined,
     }
@@ -196,7 +196,7 @@ export function WorkflowStepConfig({
             size="sm"
             weight="semibold"
             customClass="!m-0"
-            label="Configure review components, set due dates, and arrange the step order"
+            label="Configure phases, set due dates, and arrange their order"
           />
         </div>
       </div>
@@ -231,7 +231,7 @@ export function WorkflowStepConfig({
             hierarchy="p"
             size="xs"
             customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
-            label="Enable both Self Evaluation and Manager Evaluation to use parallel kickoff."
+            label="Enable both Self-Evaluation and Manager Evaluation to use parallel kickoff."
           />
         )}
       </fieldset>
@@ -243,7 +243,7 @@ export function WorkflowStepConfig({
             hierarchy="p"
             size="sm"
             customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
-            label="Drag Self Evaluation and Manager Evaluation to reorder them. Employee Acknowledgment stays fixed at the end. Optional manager rating is configured under Manager Evaluation."
+            label="Drag Self-Evaluation and Manager Evaluation to reorder them. Employee Acknowledgment stays fixed at the end. Optional manager rating is configured under Manager Evaluation."
           />
         </div>
       ) : (
@@ -253,7 +253,7 @@ export function WorkflowStepConfig({
             hierarchy="p"
             size="sm"
             customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
-            label="Both evaluations are open at once and share one due date. Later steps still run in order after both are complete."
+            label="Both evaluations are open at once and share one due date. Later phases still run in order after both are complete."
           />
         </div>
       )}
@@ -291,7 +291,7 @@ export function WorkflowStepConfig({
                   type="button"
                   className="tq-workflow-step__handle"
                   draggable
-                  aria-label={`Drag to reorder ${meta.title}, step ${index + 1}`}
+                  aria-label={`Drag to reorder ${meta.title}, phase ${index + 1}`}
                   onDragStart={(event) => handleDragStart(event, step.id)}
                   onDragEnd={handleDragEnd}
                 >
@@ -406,7 +406,7 @@ export function WorkflowStepConfig({
                         onButtonClick={() => setRatingModalOpen(true)}
                       >
                         <ModusWcIcon name="edit" size="xs" decorative />
-                        Edit rating scale
+                        Edit Rating Scale
                       </ModusWcButton>
                     </div>
                   ) : null}

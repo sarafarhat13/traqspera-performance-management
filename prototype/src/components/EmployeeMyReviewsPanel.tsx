@@ -330,7 +330,7 @@ export function EmployeeMyReviewsPanel({
 
   const todoEmptyLabel =
     hasReviewData || !emptyReviewsLabel
-      ? 'No open reviews. Switch to Completed to see finished reviews.'
+      ? 'No open reviews. Switch to Completed to see completed reviews.'
       : emptyReviewsLabel
 
   return (

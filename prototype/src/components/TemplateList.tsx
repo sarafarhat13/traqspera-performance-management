@@ -113,12 +113,12 @@ export function TemplateList() {
   const tabs = useMemo(
     () => [
       {
-        label: `Active templates (${activeData.length})`,
+        label: `Active Templates (${activeData.length})`,
         icon: 'description',
         iconPosition: 'left' as const,
       },
       {
-        label: `Archived templates (${archivedData.length})`,
+        label: `Archived Templates (${archivedData.length})`,
         icon: 'folder_closed',
         iconPosition: 'left' as const,
       },
@@ -143,7 +143,7 @@ export function TemplateList() {
         { id: 'updatedBy', header: 'Updated by', accessor: 'updatedBy', sortable: true },
         {
           id: 'lastUpdate',
-          header: 'Last update',
+          header: 'Last updated',
           accessor: 'updatedAtSort',
           sortable: true,
           cellRenderer: (_value, row) => String((row as TemplateRow).updatedAt),

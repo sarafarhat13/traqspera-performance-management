@@ -69,7 +69,7 @@ const WIZARD_STEPS = [
   'Template',
   'Workflow',
   'Participants',
-  'Review & Launch',
+  'Launch',
 ] as const
 
 const LAUNCH_WIZARD_CARD = `${TRAQ_CARD_CLASS} tq-launch-wizard__card`
@@ -747,11 +747,11 @@ export function LaunchCycleWizard() {
 
         <div className="tq-launch-wizard">
           <TraqsperaPageHeader
-            title={draftCycle ? 'Edit draft review cycle' : 'Launch performance review cycle'}
+            title={draftCycle ? 'Edit draft review cycle' : 'Create review cycle'}
             subtitle={
               draftCycle
-                ? 'Pick up where you left off. Save the draft again or publish when it is ready.'
-                : 'Configure the cycle, template, workflow, and participants before launching.'
+                ? 'Pick up where you left off. Save the draft again or launch when it is ready.'
+                : 'Configure the review cycle, template, workflow, and participants before launching.'
             }
           />
 
@@ -778,18 +778,18 @@ export function LaunchCycleWizard() {
             />
             <div className="flex flex-col gap-3">
               <ModusWcTextInput
-                label="Review cycle name"
+                label="Review Cycle Name"
                 size="sm"
                 required
                 value={cycleName}
                 onInputChange={(e) => setCycleName(readInputString(e as CustomEvent))}
               />
               <ModusWcTextarea
-                label="Description for participants"
+                label="Description for Participants"
                 size="sm"
                 rows={4}
                 value={cycleDescription}
-                placeholder="Explain what this review cycle covers and what employees should do next."
+                placeholder="Annual review for the field team. Complete your self-evaluation by the due date."
                 onInputChange={(e) => setCycleDescription(readInputString(e as CustomEvent))}
               />
               <ModusWcTypography
@@ -802,7 +802,7 @@ export function LaunchCycleWizard() {
                 hierarchy="p"
                 size="sm"
                 customClass="text-[var(--modus-wc-color-base-content-low-contrast)]"
-                label="Start and end dates are set automatically when you launch: start is the publish date; end is the due date on the last workflow step (configure deadlines in step 3)."
+                label="Start and end dates are set for you. The cycle starts the day you launch it. It ends on the due date of the last step. Set due dates in Workflow."
               />
             </div>
           </ModusWcCard>
@@ -821,7 +821,7 @@ export function LaunchCycleWizard() {
         {stepIndex === 1 && templateMode === 'select' && (
           <ModusWcCard bordered padding="compact" customClass={LAUNCH_WIZARD_CARD}>
             <div className="tq-template-step flex flex-col gap-4">
-              <ModusWcTypography hierarchy="h4" size="lg" weight="semibold" label="Template" />
+              <ModusWcTypography hierarchy="h4" size="lg" weight="semibold" label="Step 2 — Template" />
 
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <ModusWcTypography
@@ -1091,19 +1091,19 @@ export function LaunchCycleWizard() {
           backdrop="default"
           position="center"
           showClose={true}
-          aria-label="Publish review cycle"
+          aria-label="Launch review cycle"
         >
-          <span slot="header">Publish review cycle?</span>
+          <span slot="header">Launch review cycle?</span>
           <div slot="content" className="flex flex-col gap-3">
             <ModusWcTypography
               hierarchy="p"
               size="md"
               customClass="!m-0"
-              label={`Publishing ${cycleName.trim() || 'this review cycle'} starts it today. ${publishParticipantLabel} and their reviewers will be notified and can begin their reviews.`}
+              label={`Launching ${cycleName.trim() || 'this review cycle'} starts it today. ${publishParticipantLabel} and their reviewers will be notified and can begin their reviews.`}
             />
             <ModusWcAlert
               variant="info"
-              alertTitle={`Final deadline: ${formatLongDate(publishEndDate)}`}
+              alertTitle={`Ends ${formatLongDate(publishEndDate)}`}
             />
           </div>
           <div slot="footer" className="flex w-full justify-end gap-2">
@@ -1122,7 +1122,7 @@ export function LaunchCycleWizard() {
               onButtonClick={handleLaunch}
             >
               <ModusWcIcon name="paper_plane" size="xs" decorative />
-              Publish
+              Launch
             </ModusWcButton>
           </div>
         </ModusWcModal>
@@ -1160,7 +1160,7 @@ export function LaunchCycleWizard() {
                     onButtonClick={requestPublish}
                   >
                     <ModusWcIcon name="paper_plane" size="xs" decorative />
-                    Publish review
+                    Launch Cycle
                   </ModusWcButton>
                 ) : (
                   <ModusWcButton

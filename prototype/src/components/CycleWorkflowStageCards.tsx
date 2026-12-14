@@ -184,7 +184,7 @@ export function CycleWorkflowStageCards({
     <div
       className="tq-cycle-stage-cards"
       role={interactive ? 'group' : undefined}
-      aria-label={interactive ? 'Filter employees by workflow stage' : undefined}
+      aria-label={interactive ? 'Filter employees by phase' : undefined}
     >
       {interactive ? (
         <button

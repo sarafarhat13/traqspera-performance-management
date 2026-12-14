@@ -40,7 +40,7 @@ const REVIEW_STATUS_FILTERS: {
   { id: 'all', label: 'All', countClass: 'tq-dashboard-filter-chip__count--primary' },
   { id: 'draft', label: 'Draft', countClass: 'tq-dashboard-filter-chip__count--draft' },
   { id: 'pending', label: 'Pending', countClass: 'tq-dashboard-filter-chip__count--warning' },
-  { id: 'completed', label: 'Completed', countClass: 'tq-dashboard-filter-chip__count--success' },
+  { id: 'completed', label: 'Complete', countClass: 'tq-dashboard-filter-chip__count--success' },
   { id: 'overdue', label: 'Overdue', countClass: 'tq-dashboard-filter-chip__count--danger' },
 ]
 

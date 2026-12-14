@@ -65,13 +65,13 @@ function TeamReviewsSectionTitle() {
         size="md"
         weight="semibold"
         customClass="!m-0"
-        label="Direct Report Reviews"
+        label="Team Member Reviews"
       />
       <ModusWcTypography
         hierarchy="p"
         size="sm"
         customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
-        label="One review per direct report. Reviews that need your feedback are listed first."
+        label="One review per team member. Reviews that need your feedback are listed first."
       />
     </div>
   )
@@ -375,7 +375,7 @@ export function ManagerDashboard() {
             )
           }
 
-          const label = rowData.managerReviewDraft ? 'Continue review' : 'Start review'
+          const label = rowData.managerReviewDraft ? 'Continue Review' : 'Start Review'
           const action = createTableActionButton(
             label,
             () => openManagerReview(reviewId),
@@ -473,7 +473,7 @@ export function ManagerDashboard() {
             title="Team Members"
             value={directReports.length}
             valueTone="primary"
-            metricLabel="Direct reports"
+            metricLabel="Total team members"
             footerLabel={`${directReports.length} team member${directReports.length === 1 ? '' : 's'}`}
             status="complete"
             headerIcon="group"
@@ -482,7 +482,7 @@ export function ManagerDashboard() {
             onClick={() => selectQueue('all')}
           />
           <PerformanceDashboardKpiCard
-            title="With employee"
+            title="With Employee"
             pressed={activeQueue === 'with_employee'}
             onClick={() => selectQueue('with_employee')}
             value={queueCounts.with_employee}
@@ -499,7 +499,7 @@ export function ManagerDashboard() {
             footerIcon="group"
           />
           <PerformanceDashboardKpiCard
-            title="Your review"
+            title="Your Review"
             pressed={activeQueue === 'manager_action'}
             onClick={() => selectQueue('manager_action')}
             value={queueCounts.manager_action}
@@ -518,7 +518,7 @@ export function ManagerDashboard() {
             footerIcon="calendar_clock"
           />
           <PerformanceDashboardKpiCard
-            title="Acknowledgement"
+            title="Acknowledgment"
             pressed={activeQueue === 'acknowledgement'}
             onClick={() => selectQueue('acknowledgement')}
             value={queueCounts.acknowledgement}
@@ -526,8 +526,8 @@ export function ManagerDashboard() {
             metricLabel="Awaiting employee sign-off"
             footerLabel={
               queueCounts.acknowledgement > 0
-                ? `${queueCounts.acknowledgement} awaiting acknowledgement`
-                : 'All acknowledgements complete'
+                ? `${queueCounts.acknowledgement} awaiting acknowledgment`
+                : 'All acknowledgments complete'
             }
             status={queueCounts.acknowledgement > 0 ? 'badge' : 'complete'}
             badgeLabel="Pending"
@@ -535,19 +535,19 @@ export function ManagerDashboard() {
             footerIcon="warning"
           />
           <PerformanceDashboardKpiCard
-            title="Completed"
+            title="Complete"
             pressed={activeQueue === 'complete'}
             onClick={() => selectQueue('complete')}
             value={queueCounts.complete}
             valueTone="success"
-            metricLabel="Finished reviews"
+            metricLabel="Completed reviews"
             footerLabel={
               queueCounts.complete > 0
                 ? `${queueCounts.complete} completed`
                 : 'None completed yet'
             }
             status="badge"
-            badgeLabel="Completed"
+            badgeLabel="Complete"
             footerIcon="check_circle"
           />
         </div>

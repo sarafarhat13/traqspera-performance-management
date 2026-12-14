@@ -50,7 +50,7 @@ export function PerformanceReviewDetailContent({
   }, [reviewId, canViewManager])
 
   const tabs = useMemo(() => {
-    const selfLabel = isMobile ? 'Self eval' : 'Self evaluation'
+    const selfLabel = isMobile ? 'Self eval' : 'Self-evaluation'
     const managerLabel = isMobile ? 'Manager' : 'Manager review'
     const compareLabel = isMobile ? 'Compare' : 'Side-by-side'
     const labels = canViewManager
@@ -145,7 +145,7 @@ export function PerformanceReviewDetailContent({
 
       <div hidden={activeTab !== tabIndex.self} aria-hidden={activeTab !== tabIndex.self}>
         <ModusWcCard bordered padding="compact" customClass={TRAQ_CARD_CLASS}>
-          <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Self Evaluation" />
+          <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Self-Evaluation" />
           {review.selfEval ? (
             <div className="flex flex-col gap-4">
               {template.questions.map((q) => (

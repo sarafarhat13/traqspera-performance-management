@@ -72,7 +72,7 @@ function readOnlyReviewNote(review: PerformanceReview): string {
         ? `Completed ${formatDate(completedAt)}. This review is read only.`
         : 'This review is complete and read only.'
     case 'acknowledgement_pending':
-      return 'Your feedback was submitted and is awaiting employee acknowledgement. This review is read only.'
+      return 'Your feedback was submitted and is awaiting employee acknowledgment. This review is read only.'
     case 'not_started':
     case 'self_eval_pending':
       return "This review is still with the employee. You can add your feedback once it's ready for your review."
@@ -176,8 +176,8 @@ function ReadOnlyReviewCard({
             <SubmittedSupportingDocuments
               documents={acknowledgementDocuments}
               ownerName={employeeName}
-              heading="Acknowledgement documents"
-              attachedWith="their acknowledgement"
+              heading="Acknowledgment documents"
+              attachedWith="their acknowledgment"
             />
           </>
         ) : null}
@@ -360,7 +360,7 @@ export function ManagerReviewForm() {
     : false
   const employeeName = employee?.name ?? 'the employee'
   const submitConfirmMessage = sendsToAcknowledgement
-    ? `Submit your review for ${employeeName}? It will be sent to them for acknowledgement, and you won't be able to edit it after submitting.`
+    ? `Submit your review for ${employeeName}? It will be sent to them for acknowledgment, and you won't be able to edit it after submitting.`
     : `Submit your review for ${employeeName}? You won't be able to edit it after submitting.`
 
   const confirmSubmit = () => {

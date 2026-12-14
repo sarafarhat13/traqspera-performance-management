@@ -211,7 +211,7 @@ export function ReviewGroupsAdmin() {
       <div className="flex flex-col gap-3">
       <TraqsperaPageHeader
         title="Review groups"
-        subtitle="Create and maintain employee groups with a default reviewer for performance cycles."
+        subtitle="Create and maintain employee groups with a default reviewer for performance review cycles."
         onBack={() => setView('hr_dashboard')}
         backAriaLabel="Back to dashboard"
         actions={

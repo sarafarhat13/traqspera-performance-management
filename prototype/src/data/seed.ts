@@ -536,6 +536,10 @@ function create2025AnnualReviews(people: Person[]): PerformanceReview[] {
     if (mgr1Status) {
       status = mgr1Status
     }
+    // cycle-2025 uses parallel kickoff, where "waiting on the manager" is parallel_review_pending.
+    if (status === 'manager_pending') {
+      status = 'parallel_review_pending'
+    }
     const review: PerformanceReview = {
       id: `rev-2025-${String(index + 1).padStart(2, '0')}`,
       cycleId: 'cycle-2025',
@@ -545,7 +549,7 @@ function create2025AnnualReviews(people: Person[]): PerformanceReview[] {
     }
 
     if (
-      status === 'manager_pending' ||
+      status === 'parallel_review_pending' ||
       status === 'acknowledgement_pending' ||
       status === 'completed' ||
       status === 'self_eval_pending'

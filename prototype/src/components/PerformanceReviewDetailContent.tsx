@@ -92,7 +92,7 @@ export function PerformanceReviewDetailContent({
         hierarchy="h4"
         size="md"
         weight="semibold"
-        label="Manager review"
+        label="Manager Review"
       />
       <ModusWcTypography
         hierarchy="p"
@@ -175,7 +175,7 @@ export function PerformanceReviewDetailContent({
                 hierarchy="h4"
                 size="md"
                 weight="semibold"
-                label="Manager review"
+                label="Manager Review"
               />
               <div className="flex flex-col gap-4">
                 <div>
@@ -277,7 +277,7 @@ export function PerformanceReviewDetailContent({
               <SubmittedSupportingDocuments
                 documents={review.managerReview?.supportingDocuments ?? []}
                 ownerName={managerName}
-                heading="Manager supporting documents"
+                heading="Manager Supporting Documents"
                 attachedWith="their review"
               />
             </>

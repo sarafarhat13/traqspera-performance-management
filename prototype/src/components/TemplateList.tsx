@@ -140,10 +140,10 @@ export function TemplateList() {
         { id: 'name', header: 'Name', accessor: 'name', sortable: true },
         { id: 'desc', header: 'Description', accessor: 'description', sortable: true },
         { id: 'q', header: 'Questions', accessor: 'questions', sortable: true },
-        { id: 'updatedBy', header: 'Updated by', accessor: 'updatedBy', sortable: true },
+        { id: 'updatedBy', header: 'Updated By', accessor: 'updatedBy', sortable: true },
         {
           id: 'lastUpdate',
-          header: 'Last updated',
+          header: 'Last Updated',
           accessor: 'updatedAtSort',
           sortable: true,
           cellRenderer: (_value, row) => String((row as TemplateRow).updatedAt),
@@ -217,7 +217,7 @@ export function TemplateList() {
   return (
     <TraqsperaPageBody>
       <TraqsperaPageHeader
-        title="Review templates"
+        title="Review Templates"
         subtitle="Create templates to use when you launch a review cycle."
         onBack={() => setView('hr_dashboard')}
         backAriaLabel="Back to dashboard"
@@ -291,7 +291,7 @@ export function TemplateList() {
         showClose
         aria-label="Archive review template"
       >
-        <span slot="header">Archive template</span>
+        <span slot="header">Archive Template</span>
         <div slot="content">
           <ModusWcTypography
             hierarchy="p"

@@ -210,7 +210,7 @@ export function ReviewGroupsAdmin() {
     <TraqsperaPageBody>
       <div className="flex flex-col gap-3">
       <TraqsperaPageHeader
-        title="Review groups"
+        title="Review Groups"
         subtitle="Create and maintain employee groups with a default reviewer for performance review cycles."
         onBack={() => setView('hr_dashboard')}
         backAriaLabel="Back to dashboard"
@@ -233,7 +233,7 @@ export function ReviewGroupsAdmin() {
         <div slot="title" className="flex w-full min-w-0 items-center justify-between gap-3 mb-4">
           <div className="flex min-w-0 items-center gap-2">
             <ModusWcIcon name="people_group" decorative />
-            <ModusWcTypography hierarchy="h4" size="md" weight="semibold" label="Review groups" />
+            <ModusWcTypography hierarchy="h4" size="md" weight="semibold" label="Review Groups" />
           </div>
         </div>
         <div className="flex flex-col gap-3">
@@ -260,7 +260,7 @@ export function ReviewGroupsAdmin() {
               caption="Review employee groups"
               zebra={false}
               columns={[
-                { id: 'name', header: 'Group name', accessor: 'name', sortable: true },
+                { id: 'name', header: 'Group Name', accessor: 'name', sortable: true },
                 {
                   id: 'members',
                   header: 'Members',
@@ -271,7 +271,7 @@ export function ReviewGroupsAdmin() {
                 },
                 {
                   id: 'reviewer',
-                  header: 'Default reviewer',
+                  header: 'Default Reviewer',
                   accessor: 'reviewerPreview',
                   sortable: false,
                 },
@@ -358,7 +358,7 @@ export function ReviewGroupsAdmin() {
         showClose
         aria-label="Delete review group"
       >
-        <span slot="header">Delete review group</span>
+        <span slot="header">Delete Review Group</span>
         <div slot="content">
           <ModusWcTypography
             hierarchy="p"

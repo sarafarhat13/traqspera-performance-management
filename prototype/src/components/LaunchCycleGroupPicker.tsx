@@ -47,7 +47,7 @@ export function LaunchCycleGroupPicker({
 
   const columns = useMemo(
     () => [
-      { id: 'name', header: 'Group name', accessor: 'name', sortable: true },
+      { id: 'name', header: 'Group Name', accessor: 'name', sortable: true },
       {
         id: 'description',
         header: 'Description',
@@ -57,7 +57,7 @@ export function LaunchCycleGroupPicker({
       { id: 'members', header: 'Members', accessor: 'members', sortable: true },
       {
         id: 'reviewer',
-        header: 'Default reviewer',
+        header: 'Default Reviewer',
         accessor: 'reviewerPreview',
         sortable: false,
       },

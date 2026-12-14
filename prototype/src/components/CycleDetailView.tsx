@@ -445,7 +445,7 @@ export function CycleDetailView() {
       { id: 'department', header: 'Department', accessor: 'department', sortable: true },
       {
         id: 'manager',
-        header: 'Assign reviewer',
+        header: 'Assign Reviewer',
         accessor: 'managerName',
         sortable: true,
         cellRenderer: (_value: unknown, row: unknown) => {
@@ -487,7 +487,7 @@ export function CycleDetailView() {
       },
       {
         id: 'stageDue',
-        header: 'Next due',
+        header: 'Next Due',
         accessor: 'id',
         sortable: false,
         cellRenderer: (_v: unknown, row: unknown) => {
@@ -536,7 +536,7 @@ export function CycleDetailView() {
     return (
       <TraqsperaPageBody>
         <TraqsperaPageHeader
-          title="Review cycle"
+          title="Review Cycle"
           onBack={() => setView('hr_dashboard')}
           backAriaLabel="Back to dashboard"
         />
@@ -586,7 +586,7 @@ export function CycleDetailView() {
           showClose
           aria-label="Edit review cycle"
         >
-          <span slot="header">Edit review cycle</span>
+          <span slot="header">Edit Review Cycle</span>
           <div slot="content" className="flex flex-col gap-3">
             {cycle.status === 'active' || cycle.status === 'draft' ? (
               <>

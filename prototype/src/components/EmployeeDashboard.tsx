@@ -33,7 +33,7 @@ export function EmployeeDashboard() {
   return (
     <TraqsperaPageBody>
       <TraqsperaPageHeader
-        title="My reviews"
+        title="My Reviews"
         actions={
           <div className="flex gap-2">
             <ModusWcButton

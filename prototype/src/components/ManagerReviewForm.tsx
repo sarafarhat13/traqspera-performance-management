@@ -165,7 +165,7 @@ function ReadOnlyReviewCard({
             <SubmittedSupportingDocuments
               documents={managerDocuments}
               ownerName={managerName}
-              heading="Manager supporting documents"
+              heading="Manager Supporting Documents"
               attachedWith="their review"
             />
           </>
@@ -176,7 +176,7 @@ function ReadOnlyReviewCard({
             <SubmittedSupportingDocuments
               documents={acknowledgementDocuments}
               ownerName={employeeName}
-              heading="Acknowledgment documents"
+              heading="Acknowledgment Documents"
               attachedWith="their acknowledgment"
             />
           </>
@@ -601,7 +601,7 @@ export function ManagerReviewForm() {
         showClose
         aria-label="Submit review"
       >
-        <span slot="header">Submit review</span>
+        <span slot="header">Submit Review</span>
         <div slot="content">
           <ModusWcTypography hierarchy="p" size="sm" label={submitConfirmMessage} />
         </div>

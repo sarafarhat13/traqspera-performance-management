@@ -393,7 +393,7 @@ export function LaunchCycleReviewSummary({
         <SummarySection
           collapseId="launch-review-groups"
           icon="people_group"
-          title="Review groups"
+          title="Review Groups"
           description={groupCountLabel}
         >
           <ul className="tq-launch-review__member-list">

@@ -28,7 +28,7 @@ export function ReviewAcceptanceSummary({
   return (
     <div className="flex flex-col gap-3">
       <ModusWcCard bordered padding="compact" customClass={TRAQ_CARD_CLASS}>
-        <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Review summary" />
+        <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Review Summary" />
         <dl className="grid gap-3 sm:grid-cols-2">
           <div>
             <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Employee" />
@@ -126,7 +126,7 @@ export function ReviewAcceptanceSummary({
         <>
           <ModusWcDivider />
           <ModusWcCard bordered padding="compact" customClass={TRAQ_CARD_CLASS}>
-            <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Employee acceptance" />
+            <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Employee Acceptance" />
             <dl className="grid gap-2">
               <div>
                 <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Decision" />

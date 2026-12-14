@@ -442,7 +442,7 @@ export function WorkflowStepConfig({
               <span
                 className="tq-workflow-step__mandatory"
                 aria-label="Always included"
-                title="Always included"
+                title="Always Included"
               />
 
               <span className="tq-workflow-step__icon tq-workflow-step__icon--acknowledgement">

@@ -30,7 +30,7 @@ export function EmployeeAcknowledgementPanel({
       <div className="flex min-w-0 items-start gap-3">
         <PageBackButton onBack={onBack} ariaLabel="Back to my reviews" />
         <div className="min-w-0">
-          <ModusWcTypography hierarchy="h4" size="md" weight="semibold" label="Review acceptance" />
+          <ModusWcTypography hierarchy="h4" size="md" weight="semibold" label="Review Acceptance" />
           <ModusWcTypography
             hierarchy="p"
             size="sm"

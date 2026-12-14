@@ -114,7 +114,7 @@ function ReviewCard({
               onButtonClick={() => onSelfEval(review.id)}
             >
               <ModusWcIcon name="pencil" size="xs" decorative />
-              Complete self-evaluation
+              Complete Self-Evaluation
             </ModusWcButton>
           )}
           {showEmployeeActions && needsAcknowledgement && (
@@ -125,7 +125,7 @@ function ReviewCard({
               onButtonClick={() => onAcknowledge(review.id)}
             >
               <ModusWcIcon name="check_circle" size="xs" decorative />
-              Accept review
+              Accept Review
             </ModusWcButton>
           )}
           {showManagerReview ? (
@@ -146,7 +146,7 @@ function ReviewCard({
               size="sm"
               onButtonClick={() => onViewDetails(review.id)}
             >
-              View details
+              View Details
             </ModusWcButton>
           ) : null}
         </div>
@@ -271,7 +271,7 @@ function DemoReviewsViewControls({
         <ModusWcAlert
           variant="info"
           alertTitle="Empty view (demo)"
-          alertDescription="Review cards are hidden. Use Show reviews to restore your list."
+          alertDescription="Review cards are hidden. Use Show Reviews to restore your list."
         />
       ) : null}
       <div className="flex flex-wrap justify-center gap-2">
@@ -282,7 +282,7 @@ function DemoReviewsViewControls({
           aria-label="Show reviews with data"
           onButtonClick={() => onDemoEmptyViewChange(false)}
         >
-          Show reviews
+          Show Reviews
         </ModusWcButton>
         <ModusWcButton
           variant={demoEmptyView ? 'filled' : 'outlined'}
@@ -291,7 +291,7 @@ function DemoReviewsViewControls({
           aria-label="Show empty To do and Completed lists for demo"
           onButtonClick={() => onDemoEmptyViewChange(true)}
         >
-          Empty view (demo)
+          Empty View (Demo)
         </ModusWcButton>
       </div>
     </div>

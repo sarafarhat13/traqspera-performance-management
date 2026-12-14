@@ -157,7 +157,7 @@ export function ReviewEmployeeAcceptanceForm({
               onButtonClick={handleSubmit}
             >
               <ModusWcIcon name="check_circle" size={iconSize} decorative />
-              Submit acceptance
+              Submit Acceptance
             </ModusWcButton>
           </div>
         </div>

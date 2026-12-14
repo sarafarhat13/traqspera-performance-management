@@ -107,7 +107,7 @@ export function ReviewCycleCard({
                 onButtonClick={onViewDetails}
               >
                 <ModusWcIcon name="visibility" size="xs" decorative />
-                View details
+                View Details
               </ModusWcButton>
             )}
             {canCompleteCycle ? (

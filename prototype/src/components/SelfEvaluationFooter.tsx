@@ -38,7 +38,7 @@ export function SelfEvaluationActions({ onSaveForLater, onSubmit }: SelfEvaluati
     <>
       <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
         <ModusWcButton variant="outlined" color="tertiary" size="sm" onButtonClick={onSaveForLater}>
-          Save for later
+          Save for Later
         </ModusWcButton>
         <ModusWcButton
           variant="filled"

@@ -264,7 +264,7 @@ export function PerformanceReviewDetailContent({
           hierarchy="h4"
           size="md"
           weight="semibold"
-          label="Supporting documents"
+          label="Supporting Documents"
         />
         <div className="flex flex-col gap-4">
           <SubmittedSupportingDocuments

@@ -61,7 +61,7 @@ export function SupportingDocumentsSection({
           hierarchy="p"
           size="sm"
           weight="semibold"
-          label="Supporting documents"
+          label="Supporting Documents"
         />
         <ModusWcTypography
           hierarchy="p"

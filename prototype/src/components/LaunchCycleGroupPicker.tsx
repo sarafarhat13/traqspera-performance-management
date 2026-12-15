@@ -47,7 +47,7 @@ export function LaunchCycleGroupPicker({
 
   const columns = useMemo(
     () => [
-      { id: 'name', header: 'Group name', accessor: 'name', sortable: true },
+      { id: 'name', header: 'Group Name', accessor: 'name', sortable: true },
       {
         id: 'description',
         header: 'Description',
@@ -57,7 +57,7 @@ export function LaunchCycleGroupPicker({
       { id: 'members', header: 'Members', accessor: 'members', sortable: true },
       {
         id: 'reviewer',
-        header: 'Default reviewer',
+        header: 'Default Reviewer',
         accessor: 'reviewerPreview',
         sortable: false,
       },
@@ -99,7 +99,7 @@ export function LaunchCycleGroupPicker({
             disabled={groups.length === 0}
             onButtonClick={onAttachAll}
           >
-            Select all groups
+            Select All Groups
           </ModusWcButton>
           <ModusWcButton
             variant="borderless"
@@ -108,11 +108,11 @@ export function LaunchCycleGroupPicker({
             disabled={attachedGroupIds.length === 0}
             onButtonClick={onClearAll}
           >
-            Clear selection
+            Clear Selection
           </ModusWcButton>
           <ModusWcButton variant="outlined" color="tertiary" size="xs" onButtonClick={onCreateGroup}>
             <ModusWcIcon name="add" size="xs" decorative />
-            Create group
+            Create Group
           </ModusWcButton>
         </div>
       </div>

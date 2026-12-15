@@ -167,7 +167,7 @@ export function CreateTemplateForm({
             required
             disabled={readOnly}
             value={draft.description}
-            placeholder="Describe the purpose and scope of this review template"
+            placeholder="e.g., Yearly review for all employees covering goals, performance, and development."
             onInputChange={(e) =>
               onDraftChange({ ...draft, description: readInputString(e as CustomEvent) })
             }
@@ -248,7 +248,7 @@ export function CreateTemplateForm({
                 />
                 <div className="tq-create-template-question__options">
                   <ModusWcCheckbox
-                    label="This question is required"
+                    label="This Question Is Required"
                     size="sm"
                     disabled={readOnly}
                     value={q.required}

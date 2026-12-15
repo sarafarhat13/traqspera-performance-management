@@ -10,7 +10,7 @@ import { formatDate, type ReviewDisplayStatus } from './status'
 import { isReviewAcknowledgementComplete } from './acknowledgement'
 
 export const WORKFLOW_STEP_LABELS: Record<WorkflowStepType, string> = {
-  employee: 'Self Evaluation',
+  employee: 'Self-Evaluation',
   manager: 'Manager Evaluation',
   acknowledgement: 'Employee Acknowledgment',
   rating_scale: 'Scale Rating',
@@ -39,9 +39,9 @@ export const WORKFLOW_STEP_META: Record<
   }
 > = {
   employee: {
-    title: 'Self Evaluation',
+    title: 'Self-Evaluation',
     description: 'Employees complete their own performance assessment before manager review',
-    dueDateLabel: 'Due Date for Self Evaluation',
+    dueDateLabel: 'Due Date for Self-Evaluation',
     icon: 'person',
     flowBulletClass: 'tq-workflow-flow__bullet--primary',
   },
@@ -651,7 +651,7 @@ export type WorkflowReviewStage =
 
 export const WORKFLOW_REVIEW_STAGE_LABELS: Record<WorkflowReviewStage | 'complete', string> = {
   not_started: 'Not started',
-  employee_review: 'Employee review',
+  employee_review: 'Employee Review',
   manager_review: 'Manager Review',
   employee_acknowledgment: 'Employee Acknowledgment',
   complete: 'Complete',

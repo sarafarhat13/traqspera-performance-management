@@ -194,7 +194,7 @@ export function ReviewGroupFormModal({
       <span slot="header">{title}</span>
       <div slot="content" className="flex max-h-[70vh] flex-col gap-3 overflow-y-auto">
         <ModusWcTextInput
-          label="Group name"
+          label="Group Name"
           size="sm"
           required
           value={form.name}
@@ -220,7 +220,7 @@ export function ReviewGroupFormModal({
           }
         />
         <ModusWcSelect
-          label="Default reviewer"
+          label="Default Reviewer"
           size="sm"
           value={form.defaultReviewerAssignment.type}
           options={REVIEWER_TYPE_OPTIONS}
@@ -233,7 +233,7 @@ export function ReviewGroupFormModal({
           aria-hidden={form.defaultReviewerAssignment.type !== 'custom'}
         >
           <ModusWcAutocomplete
-            label="Custom reviewer"
+            label="Custom Reviewer"
             size="sm"
             placeholder="Search managers"
             includeSearch
@@ -260,7 +260,7 @@ export function ReviewGroupFormModal({
             />
           ) : null}
         </div>
-        <ModusWcTypography hierarchy="p" size="sm" weight="semibold" label="Employees in this group" />
+        <ModusWcTypography hierarchy="p" size="sm" weight="semibold" label="Employees in This Group" />
         <ModusWcTypography
           hierarchy="p"
           size="sm"
@@ -276,7 +276,7 @@ export function ReviewGroupFormModal({
             onInputChange={(e) => setFilterDepartment(readInputString(e as CustomEvent))}
           />
           <ModusWcSelect
-            label="Cost center"
+            label="Cost Center"
             size="sm"
             value={filterCostCenter}
             options={costCenterOptions}

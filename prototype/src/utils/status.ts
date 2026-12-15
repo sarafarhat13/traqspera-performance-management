@@ -14,7 +14,7 @@ export const REVIEW_DISPLAY_STATUS_LABELS: Record<ReviewDisplayStatus, string> =
   draft: 'Draft',
   pending: 'Pending',
   overdue: 'Overdue',
-  employee_acknowledgement: 'Employee Acknowledgement',
+  employee_acknowledgement: 'Employee Acknowledgment',
   complete: 'Complete',
 }
 

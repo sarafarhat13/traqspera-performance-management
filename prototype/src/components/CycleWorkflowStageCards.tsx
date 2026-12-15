@@ -73,7 +73,7 @@ export function CycleWorkflowStageCards({
         size="xs"
         weight="semibold"
         customClass="!m-0 min-w-0 text-left"
-        label="Total employees"
+        label="Total Employees"
       />
       <div className="tq-cycle-stage-card__metric">
         <span
@@ -184,7 +184,7 @@ export function CycleWorkflowStageCards({
     <div
       className="tq-cycle-stage-cards"
       role={interactive ? 'group' : undefined}
-      aria-label={interactive ? 'Filter employees by workflow stage' : undefined}
+      aria-label={interactive ? 'Filter employees by phase' : undefined}
     >
       {interactive ? (
         <button

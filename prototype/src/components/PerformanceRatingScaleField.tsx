@@ -19,7 +19,7 @@ export function ReadOnlyRatingField({
         size="sm"
         weight="semibold"
         customClass="!m-0"
-        label="Overall performance rating"
+        label="Overall Performance Rating"
       />
       <div className="tq-rating-readonly">
         <ModusWcRating

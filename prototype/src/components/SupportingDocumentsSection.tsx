@@ -61,7 +61,7 @@ export function SupportingDocumentsSection({
           hierarchy="p"
           size="sm"
           weight="semibold"
-          label="Supporting documents"
+          label="Supporting Documents"
         />
         <ModusWcTypography
           hierarchy="p"
@@ -120,7 +120,7 @@ export function SupportingDocumentsSection({
           customClass="self-start"
           onButtonClick={() => onDocumentsChange([])}
         >
-          Clear all attachments
+          Clear All Attachments
         </ModusWcButton>
       ) : null}
     </section>

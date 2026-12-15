@@ -50,7 +50,7 @@ export function PerformanceReviewDetailContent({
   }, [reviewId, canViewManager])
 
   const tabs = useMemo(() => {
-    const selfLabel = isMobile ? 'Self eval' : 'Self evaluation'
+    const selfLabel = isMobile ? 'Self eval' : 'Self-evaluation'
     const managerLabel = isMobile ? 'Manager' : 'Manager review'
     const compareLabel = isMobile ? 'Compare' : 'Side-by-side'
     const labels = canViewManager
@@ -92,7 +92,7 @@ export function PerformanceReviewDetailContent({
         hierarchy="h4"
         size="md"
         weight="semibold"
-        label="Manager review"
+        label="Manager Review"
       />
       <ModusWcTypography
         hierarchy="p"
@@ -145,7 +145,7 @@ export function PerformanceReviewDetailContent({
 
       <div hidden={activeTab !== tabIndex.self} aria-hidden={activeTab !== tabIndex.self}>
         <ModusWcCard bordered padding="compact" customClass={TRAQ_CARD_CLASS}>
-          <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Self Evaluation" />
+          <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Self-Evaluation" />
           {review.selfEval ? (
             <div className="flex flex-col gap-4">
               {template.questions.map((q) => (
@@ -175,7 +175,7 @@ export function PerformanceReviewDetailContent({
                 hierarchy="h4"
                 size="md"
                 weight="semibold"
-                label="Manager review"
+                label="Manager Review"
               />
               <div className="flex flex-col gap-4">
                 <div>
@@ -190,7 +190,7 @@ export function PerformanceReviewDetailContent({
                         hierarchy="p"
                         size="sm"
                         weight="semibold"
-                        label="Overall performance rating"
+                        label="Overall Performance Rating"
                       />
                       <ModusWcTypography
                         hierarchy="p"
@@ -264,7 +264,7 @@ export function PerformanceReviewDetailContent({
           hierarchy="h4"
           size="md"
           weight="semibold"
-          label="Supporting documents"
+          label="Supporting Documents"
         />
         <div className="flex flex-col gap-4">
           <SubmittedSupportingDocuments
@@ -277,7 +277,7 @@ export function PerformanceReviewDetailContent({
               <SubmittedSupportingDocuments
                 documents={review.managerReview?.supportingDocuments ?? []}
                 ownerName={managerName}
-                heading="Manager supporting documents"
+                heading="Manager Supporting Documents"
                 attachedWith="their review"
               />
             </>

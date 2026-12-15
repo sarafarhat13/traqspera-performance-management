@@ -351,7 +351,7 @@ export function CycleDetailView() {
               message:
                 editKickoffMode === 'parallel' && type === 'acknowledgement'
                   ? `Must be on or after ${formatDate(orderMin!)} (the evaluation due date).`
-                  : `Must be on or after ${formatDate(orderMin!)} (previous step due date).`,
+                  : `Must be on or after ${formatDate(orderMin!)} (previous phase due date).`,
             }
           : undefined
     const minCandidates = [cycleEditStartDate, orderMin].filter((value): value is string =>
@@ -445,7 +445,7 @@ export function CycleDetailView() {
       { id: 'department', header: 'Department', accessor: 'department', sortable: true },
       {
         id: 'manager',
-        header: 'Assign reviewer',
+        header: 'Assign Reviewer',
         accessor: 'managerName',
         sortable: true,
         cellRenderer: (_value: unknown, row: unknown) => {
@@ -487,7 +487,7 @@ export function CycleDetailView() {
       },
       {
         id: 'stageDue',
-        header: 'Current stage due',
+        header: 'Next Due',
         accessor: 'id',
         sortable: false,
         cellRenderer: (_v: unknown, row: unknown) => {
@@ -536,7 +536,7 @@ export function CycleDetailView() {
     return (
       <TraqsperaPageBody>
         <TraqsperaPageHeader
-          title="Review cycle"
+          title="Review Cycle"
           onBack={() => setView('hr_dashboard')}
           backAriaLabel="Back to dashboard"
         />
@@ -573,7 +573,7 @@ export function CycleDetailView() {
                 onButtonClick={openCompleteCycleModal}
               >
                 <ModusWcIcon name="check_circle" size="xs" decorative />
-                Complete cycle
+                Complete Cycle
               </ModusWcButton>
             ) : undefined
           }
@@ -586,12 +586,12 @@ export function CycleDetailView() {
           showClose
           aria-label="Edit review cycle"
         >
-          <span slot="header">Edit review cycle</span>
+          <span slot="header">Edit Review Cycle</span>
           <div slot="content" className="flex flex-col gap-3">
             {cycle.status === 'active' || cycle.status === 'draft' ? (
               <>
                 <ModusWcTextInput
-                  label="Review cycle name"
+                  label="Review Cycle Name"
                   size="sm"
                   required
                   value={draftName}
@@ -604,7 +604,7 @@ export function CycleDetailView() {
                   label={
                     editKickoffMode === 'parallel'
                       ? 'Parallel workflows use the same due date for self-evaluation and manager review. Acknowledgment must be on or after that date.'
-                      : 'Sequential — each due date must be on or after the previous step.'
+                      : 'Sequential — each due date must be on or after the previous phase.'
                   }
                 />
                 {(['employee', 'manager', 'acknowledgement'] as const).map((type) => {
@@ -655,7 +655,7 @@ export function CycleDetailView() {
                         ? 'Self-evaluation and manager review must use the same due date.'
                         : editKickoffMode === 'parallel'
                           ? 'Acknowledgment must be on or after the evaluation due date.'
-                          : 'Each due date must be on or after the previous step.'
+                          : 'Each due date must be on or after the previous phase.'
                     }
                   />
                 )}
@@ -681,7 +681,7 @@ export function CycleDetailView() {
               onButtonClick={handleSaveCycleEdit}
             >
               <ModusWcIcon name="save" size="xs" decorative />
-              Save changes
+              Save Changes
             </ModusWcButton>
           </div>
         </ModusWcModal>
@@ -713,11 +713,11 @@ export function CycleDetailView() {
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Created by" />
+              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Created By" />
               <ModusWcTypography hierarchy="p" size="sm" label={cycle.createdBy ?? 'HR Admin'} />
             </div>
             <div>
-              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Start date" />
+              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Start Date" />
               <ModusWcTypography
                 hierarchy="p"
                 size="sm"
@@ -729,7 +729,7 @@ export function CycleDetailView() {
               />
             </div>
             <div>
-              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="End date" />
+              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="End Date" />
               <ModusWcTypography
                 hierarchy="p"
                 size="sm"
@@ -895,11 +895,11 @@ export function CycleDetailView() {
                   hierarchy="p"
                   size="sm"
                   customClass="text-[var(--modus-wc-color-base-content-low-contrast)]"
-                  label="No employees match the current filters. Try adjusting search, status, department, rating, or workflow stage."
+                  label="No employees match the current filters. Try adjusting search, status, department, rating, or phase."
                 />
                 {activeFilterCount > 0 && (
                   <ModusWcButton variant="outlined" color="tertiary" size="sm" onButtonClick={clearFilters}>
-                    Clear filters
+                    Clear Filters
                   </ModusWcButton>
                 )}
               </div>

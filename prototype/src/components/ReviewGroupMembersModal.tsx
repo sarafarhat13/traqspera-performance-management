@@ -95,7 +95,7 @@ export function ReviewGroupMembersModal({
                     { id: 'department', header: 'Department', accessor: 'department', sortable: true },
                     {
                       id: 'activeCycles',
-                      header: 'Active review cycle',
+                      header: 'Active Review Cycle',
                       accessor: 'activeCycleCount',
                       sortable: true,
                       cellRenderer: (_value, row) => {

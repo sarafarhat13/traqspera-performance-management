@@ -125,7 +125,7 @@ export function UnassignedEmployeesModal({
       showClose
       aria-label="Unassigned employees"
     >
-      <span slot="header">Unassigned employees</span>
+      <span slot="header">Unassigned Employees</span>
       <div
         slot="content"
         className="review-group-members-modal-content min-h-0 min-w-0 flex-1 overflow-auto"
@@ -133,7 +133,7 @@ export function UnassignedEmployeesModal({
         <TraqsperaPageBody>
           <div className="mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-3">
             <TraqsperaPageHeader
-              title="Unassigned employees"
+              title="Unassigned Employees"
               subtitle="These employees are not in a review group and are not on an active or draft review cycle. Select people below and assign them to a group and/or cycle."
               onBack={requestClose}
               backAriaLabel="Back to review groups"
@@ -151,10 +151,10 @@ export function UnassignedEmployeesModal({
               <>
                 <ModusWcCard bordered padding="compact" customClass={TRAQ_CARD_CLASS}>
                   <div className="flex flex-col gap-3">
-                    <ModusWcTypography hierarchy="p" size="sm" weight="semibold" label="Assign selected" />
+                    <ModusWcTypography hierarchy="p" size="sm" weight="semibold" label="Assign Selected" />
                     <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                       <ModusWcSelect
-                        label="Review group"
+                        label="Review Group"
                         size="sm"
                         value={groupId}
                         options={groupOptions}
@@ -164,7 +164,7 @@ export function UnassignedEmployeesModal({
                         }}
                       />
                       <ModusWcSelect
-                        label="Review cycle"
+                        label="Review Cycle"
                         size="sm"
                         value={cycleId}
                         options={cycleOptions}

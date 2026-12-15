@@ -45,9 +45,9 @@ type NavSection = {
 type NavChild = { key: TraqsperaNavPage; label: string; note?: string }
 
 const PERFORMANCE_NAV_CHILDREN: NavChild[] = [
-  { key: 'p_perf_dashboard', label: 'Reviews Dashboard' },
+  { key: 'p_perf_dashboard', label: 'Review Cycles' },
   { key: 'p_perf_team', label: 'Team Reviews' },
-  { key: 'p_perf_templates', label: 'Templates' },
+  { key: 'p_perf_templates', label: 'Review Templates' },
   { key: 'p_perf_review_groups', label: 'Review Groups', note: '(Out of Scope)' },
 ]
 

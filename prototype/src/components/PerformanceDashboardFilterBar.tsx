@@ -40,7 +40,7 @@ const REVIEW_STATUS_FILTERS: {
   { id: 'all', label: 'All', countClass: 'tq-dashboard-filter-chip__count--primary' },
   { id: 'draft', label: 'Draft', countClass: 'tq-dashboard-filter-chip__count--draft' },
   { id: 'pending', label: 'Pending', countClass: 'tq-dashboard-filter-chip__count--warning' },
-  { id: 'completed', label: 'Completed', countClass: 'tq-dashboard-filter-chip__count--success' },
+  { id: 'completed', label: 'Complete', countClass: 'tq-dashboard-filter-chip__count--success' },
   { id: 'overdue', label: 'Overdue', countClass: 'tq-dashboard-filter-chip__count--danger' },
 ]
 
@@ -274,7 +274,7 @@ export function PerformanceDashboardFilterBar({
             {costCenterOptions ? (
               <ModusWcSelect
                 size="sm"
-                label="Cost center"
+                label="Cost Center"
                 value={filters.costCenter}
                 options={costCenterOptions}
                 onInputChange={(e) =>
@@ -335,7 +335,7 @@ export function PerformanceDashboardFilterBar({
               disabled={activeFilterCount === 0}
               onButtonClick={onClearFilters}
             >
-              Clear all filters
+              Clear All Filters
             </ModusWcButton>
           </div>
         </div>

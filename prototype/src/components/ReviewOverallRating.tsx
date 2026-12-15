@@ -28,7 +28,7 @@ export function ReviewOverallRatingBanner({ cycle, review }: ReviewOverallRating
             size="sm"
             weight="semibold"
             customClass="!m-0"
-            label="Overall performance rating"
+            label="Overall Performance Rating"
           />
           <ModusWcTypography hierarchy="p" size="sm" customClass="!m-0" label={label} />
         </div>
@@ -57,7 +57,7 @@ export function ReviewOverallRatingCompareColumn({ cycle, review }: ReviewOveral
     <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
       <div className="hidden lg:block" aria-hidden="true" />
       <div className="rounded-lg border border-[var(--modus-wc-color-base-200)] p-3">
-        <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Overall performance rating" />
+        <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Overall Performance Rating" />
         <ModusWcTypography hierarchy="p" size="sm" label={label} />
       </div>
     </div>

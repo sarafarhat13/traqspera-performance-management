@@ -103,7 +103,7 @@ export function ReturnReviewToEmployeeAction({
     <>
       <ModusWcButton variant="outlined" color="tertiary" size="sm" onButtonClick={handleOpen}>
         <ModusWcIcon name="refresh" size="xs" decorative />
-        Return to employee
+        Return to Employee
       </ModusWcButton>
 
       <ModusWcModal
@@ -123,7 +123,7 @@ export function ReturnReviewToEmployeeAction({
                 hierarchy="p"
                 size="sm"
                 weight="semibold"
-                label="Send back to"
+                label="Send Back to"
               />
               <div className="flex flex-col gap-2">
                 <ModusWcRadio

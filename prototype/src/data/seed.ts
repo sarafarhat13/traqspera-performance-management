@@ -30,7 +30,7 @@ function workflowWithDeadlines(
 export const DEFAULT_RATING_SCALE: RatingScaleConfig = {
   min: 1,
   max: 5,
-  labels: ['Unsatisfactory', 'Needs improvement', 'Meets expectations', 'Exceeds', 'Outstanding'],
+  labels: ['Unsatisfactory', 'Needs improvement', 'Meets expectations', 'Exceeds expectations', 'Outstanding'],
 }
 
 const defaultRatingScale = DEFAULT_RATING_SCALE

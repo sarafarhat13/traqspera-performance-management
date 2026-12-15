@@ -40,7 +40,7 @@ export function AcknowledgementScreen() {
   return (
     <TraqsperaPageBody>
       <TraqsperaPageHeader
-        title="Review acceptance"
+        title="Review Acceptance"
         subtitle={`Discuss your ${cycle.name} with ${manager?.name ?? 'your manager'}, then record your response below.`}
         onBack={handleBack}
         backAriaLabel="Back to my reviews"

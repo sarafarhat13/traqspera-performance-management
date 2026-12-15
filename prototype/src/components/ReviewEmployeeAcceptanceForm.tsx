@@ -92,7 +92,7 @@ export function ReviewEmployeeAcceptanceForm({
       />
 
       <ModusWcCard bordered padding="comfortable" customClass={TRAQ_CARD_CLASS}>
-        <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Your acceptance" />
+        <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Your Acceptance" />
         <div className="flex flex-col gap-4">
           <ModusWcTypography
             hierarchy="p"
@@ -157,14 +157,14 @@ export function ReviewEmployeeAcceptanceForm({
               onButtonClick={handleSubmit}
             >
               <ModusWcIcon name="check_circle" size={iconSize} decorative />
-              Submit acceptance
+              Submit Acceptance
             </ModusWcButton>
           </div>
         </div>
       </ModusWcCard>
 
       <div className="review-acceptance-print-target" aria-hidden="true">
-        <ModusWcTypography hierarchy="h1" size="2xl" weight="bold" label="Performance review acceptance" />
+        <ModusWcTypography hierarchy="h1" size="2xl" weight="bold" label="Performance Review Acceptance" />
         <ModusWcTypography
           hierarchy="p"
           size="sm"

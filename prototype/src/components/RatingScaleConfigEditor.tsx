@@ -52,7 +52,7 @@ export function RatingScaleConfigEditor({
         size="xs"
         weight="semibold"
         customClass="!m-0"
-        label="Customize rating labels"
+        label="Customize Rating Labels"
       />
       <ModusWcTypography
         hierarchy="p"
@@ -63,7 +63,7 @@ export function RatingScaleConfigEditor({
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <ModusWcSelect
-          label="Number of levels"
+          label="Number of Levels"
           size="sm"
           value={String(resolvedCount)}
           options={POINT_COUNT_OPTIONS}
@@ -71,7 +71,7 @@ export function RatingScaleConfigEditor({
         />
         <div className="flex items-end justify-start sm:justify-end">
           <ModusWcButton variant="outlined" color="tertiary" size="sm" onButtonClick={handleReset}>
-            Reset labels to defaults
+            Reset Labels to Defaults
           </ModusWcButton>
         </div>
       </div>

@@ -96,7 +96,7 @@ export function ReviewCycleCard({
                 onButtonClick={onEditDraft}
               >
                 <ModusWcIcon name="pencil" size="xs" decorative />
-                Edit review
+                Edit Review
               </ModusWcButton>
             ) : (
               <ModusWcButton
@@ -107,7 +107,7 @@ export function ReviewCycleCard({
                 onButtonClick={onViewDetails}
               >
                 <ModusWcIcon name="visibility" size="xs" decorative />
-                View details
+                View Details
               </ModusWcButton>
             )}
             {canCompleteCycle ? (
@@ -118,7 +118,7 @@ export function ReviewCycleCard({
                 onButtonClick={() => setCompleteModalOpen(true)}
               >
                 <ModusWcIcon name="check_circle" size="xs" decorative />
-                Complete cycle
+                Complete Cycle
               </ModusWcButton>
             ) : null}
           </div>

@@ -238,8 +238,8 @@ export function LaunchCycleReviewSummary({
   const isParallelKickoff = timelineRows.some((row) => row.parallelSteps)
   const stageCount = timelineRows.length
   const stepCountLabel = isParallelKickoff
-    ? `Parallel kickoff · ${stageCount === 1 ? '1 stage' : `${stageCount} stages`}`
-    : `Sequential · ${stageCount === 1 ? '1 step' : `${stageCount} steps`}`
+    ? `Parallel kickoff · ${stageCount === 1 ? '1 phase' : `${stageCount} phases`}`
+    : `Sequential · ${stageCount === 1 ? '1 phase' : `${stageCount} phases`}`
   const groupCountLabel =
     attachedGroups.length === 1 ? '1 group' : `${attachedGroups.length} groups`
 
@@ -277,7 +277,7 @@ export function LaunchCycleReviewSummary({
                   size="xs"
                   weight="semibold"
                   customClass="text-[var(--modus-wc-color-base-content-low-contrast)]"
-                  label="Participant email message"
+                  label="Participant Email Message"
                 />
                 <ModusWcTypography
                   hierarchy="p"
@@ -318,11 +318,11 @@ export function LaunchCycleReviewSummary({
       <SummarySection
         collapseId="launch-review-timeline"
         icon="calendar"
-        title="Review Process Timeline"
+        title="Timeline"
         description={stepCountLabel}
         collapsedBadge={
           <TagBadge
-            label={lastDeadline ? `Deadline: ${formatLongDate(lastDeadline)}` : 'No deadline set'}
+            label={lastDeadline ? `Ends ${formatLongDate(lastDeadline)}` : 'No end date'}
           />
         }
       >
@@ -348,7 +348,7 @@ export function LaunchCycleReviewSummary({
                   </div>
                   <ul
                     className="tq-launch-review__parallel-steps"
-                    aria-label="Steps that run at the same time"
+                    aria-label="Phases that run at the same time"
                   >
                     {row.parallelSteps.map((step) => (
                       <li key={step.key} className="tq-launch-review__parallel-step">
@@ -393,7 +393,7 @@ export function LaunchCycleReviewSummary({
         <SummarySection
           collapseId="launch-review-groups"
           icon="people_group"
-          title="Review groups"
+          title="Review Groups"
           description={groupCountLabel}
         >
           <ul className="tq-launch-review__member-list">

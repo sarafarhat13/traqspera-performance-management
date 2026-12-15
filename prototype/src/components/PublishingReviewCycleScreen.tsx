@@ -113,7 +113,7 @@ export function PublishingReviewCycleScreen({
           size="lg"
           weight="semibold"
           customClass="!m-0"
-          label={phase === 'done' ? 'Review cycle published!' : 'Sending reviews…'}
+          label={phase === 'done' ? 'Review cycle launched!' : 'Sending reviews…'}
         />
         <ModusWcTypography
           hierarchy="p"

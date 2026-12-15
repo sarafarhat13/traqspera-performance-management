@@ -113,12 +113,12 @@ export function TemplateList() {
   const tabs = useMemo(
     () => [
       {
-        label: `Active templates (${activeData.length})`,
+        label: `Active Templates (${activeData.length})`,
         icon: 'description',
         iconPosition: 'left' as const,
       },
       {
-        label: `Archived templates (${archivedData.length})`,
+        label: `Archived Templates (${archivedData.length})`,
         icon: 'folder_closed',
         iconPosition: 'left' as const,
       },
@@ -140,10 +140,10 @@ export function TemplateList() {
         { id: 'name', header: 'Name', accessor: 'name', sortable: true },
         { id: 'desc', header: 'Description', accessor: 'description', sortable: true },
         { id: 'q', header: 'Questions', accessor: 'questions', sortable: true },
-        { id: 'updatedBy', header: 'Updated by', accessor: 'updatedBy', sortable: true },
+        { id: 'updatedBy', header: 'Updated By', accessor: 'updatedBy', sortable: true },
         {
           id: 'lastUpdate',
-          header: 'Last update',
+          header: 'Last Updated',
           accessor: 'updatedAtSort',
           sortable: true,
           cellRenderer: (_value, row) => String((row as TemplateRow).updatedAt),
@@ -217,8 +217,8 @@ export function TemplateList() {
   return (
     <TraqsperaPageBody>
       <TraqsperaPageHeader
-        title="Review templates"
-        subtitle="Create and manage evaluation templates (up to 10 questions)."
+        title="Review Templates"
+        subtitle="Create templates to use when you launch a review cycle."
         onBack={() => setView('hr_dashboard')}
         backAriaLabel="Back to dashboard"
         actions={
@@ -291,12 +291,12 @@ export function TemplateList() {
         showClose
         aria-label="Archive review template"
       >
-        <span slot="header">Archive template</span>
+        <span slot="header">Archive Template</span>
         <div slot="content">
           <ModusWcTypography
             hierarchy="p"
             size="sm"
-            label={`Archive ${archiveTarget?.name ?? 'this template'}? It will move to Archived templates and will not appear when launching new review cycles. You can restore it later from the Archived tab.`}
+            label={`Archive ${archiveTarget?.name ?? 'this template'}? It will move to Archived Templates and will not appear when launching new review cycles. You can restore it later from the Archived tab.`}
           />
         </div>
         <div slot="footer" className="flex w-full flex-wrap justify-end gap-2">

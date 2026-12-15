@@ -334,21 +334,21 @@ export function LaunchCycleParticipantPickerModal({
       { id: 'department', header: 'Department', accessor: 'department', sortable: true },
       {
         id: 'costCenter',
-        header: 'Cost center',
+        header: 'Cost Center',
         accessor: 'costCenter',
         sortable: true,
         cellRenderer: (value: unknown) => createNeutralTagBadge(String(value)),
       },
       {
         id: 'union',
-        header: 'Union code',
+        header: 'Union Code',
         accessor: 'union',
         sortable: true,
         cellRenderer: (value: unknown) => createNeutralTagBadge(String(value)),
       },
       {
         id: 'wageCode',
-        header: 'Wage code',
+        header: 'Wage Code',
         accessor: 'wageCode',
         sortable: true,
         cellRenderer: (value: unknown) => createNeutralTagBadge(String(value)),
@@ -450,7 +450,7 @@ export function LaunchCycleParticipantPickerModal({
       customClass="tq-launch-wizard-participant-picker-dialog"
       aria-label="Add employees to review"
     >
-      <span slot="header">Add employees to review</span>
+      <span slot="header">Add Employees to Review</span>
       <div slot="content" className="flex min-w-0 flex-col gap-3">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3 lg:grid-cols-5">
           <ParticipantFieldMultiFilter
@@ -461,7 +461,7 @@ export function LaunchCycleParticipantPickerModal({
             onSelectedChange={setFilterDepartments}
           />
           <ParticipantFieldMultiFilter
-            label="Cost center"
+            label="Cost Center"
             emptyHint="All cost centers"
             values={costCenterValues}
             selected={filterCostCenters}
@@ -475,14 +475,14 @@ export function LaunchCycleParticipantPickerModal({
             onSelectedChange={setFilterTitles}
           />
           <ParticipantFieldMultiFilter
-            label="Union code"
+            label="Union Code"
             emptyHint="All union codes"
             values={unionValues}
             selected={filterUnions}
             onSelectedChange={setFilterUnions}
           />
           <ParticipantFieldMultiFilter
-            label="Wage code"
+            label="Wage Code"
             emptyHint="All wage codes"
             values={wageCodeValues}
             selected={filterWageCodes}
@@ -492,7 +492,7 @@ export function LaunchCycleParticipantPickerModal({
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3 lg:grid-cols-5">
           <ModusWcSelect
-            label="Reviewer for all shown"
+            label="Reviewer for All Shown"
             size="sm"
             value={bulkReviewerType}
             options={REVIEWER_TYPE_OPTIONS}
@@ -502,7 +502,7 @@ export function LaunchCycleParticipantPickerModal({
           />
           <div hidden={bulkReviewerType !== 'custom'} aria-hidden={bulkReviewerType !== 'custom'}>
             <ModusWcAutocomplete
-              label="Custom reviewer for all shown"
+              label="Custom Reviewer for All Shown"
               size="sm"
               placeholder="Search managers"
               includeSearch

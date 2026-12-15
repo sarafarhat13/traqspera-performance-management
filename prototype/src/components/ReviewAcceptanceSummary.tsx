@@ -28,7 +28,7 @@ export function ReviewAcceptanceSummary({
   return (
     <div className="flex flex-col gap-3">
       <ModusWcCard bordered padding="compact" customClass={TRAQ_CARD_CLASS}>
-        <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Review summary" />
+        <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Review Summary" />
         <dl className="grid gap-3 sm:grid-cols-2">
           <div>
             <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Employee" />
@@ -48,7 +48,7 @@ export function ReviewAcceptanceSummary({
           </div>
           {overallRatingLabel && (
             <div className="sm:col-span-2">
-              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Overall performance rating" />
+              <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Overall Performance Rating" />
               <ModusWcTypography hierarchy="p" size="sm" label={overallRatingLabel} />
             </div>
           )}
@@ -65,8 +65,8 @@ export function ReviewAcceptanceSummary({
         />
         <div className="flex flex-col gap-4">
           <div className="hidden gap-3 border-b border-[var(--modus-wc-color-base-200)] pb-2 sm:grid sm:grid-cols-2">
-            <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Employee (self evaluation)" />
-            <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Manager review" />
+            <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Employee (self-evaluation)" />
+            <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Manager Review" />
           </div>
           {includesSelfEval && review.selfEval?.completedAt && (
             <ModusWcTypography
@@ -126,7 +126,7 @@ export function ReviewAcceptanceSummary({
         <>
           <ModusWcDivider />
           <ModusWcCard bordered padding="compact" customClass={TRAQ_CARD_CLASS}>
-            <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Employee acceptance" />
+            <ModusWcTypography slot="title" hierarchy="h4" size="md" weight="semibold" label="Employee Acceptance" />
             <dl className="grid gap-2">
               <div>
                 <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Decision" />

@@ -85,9 +85,9 @@ export type DashboardReviewCounts = {
 export type DashboardManagerTeamCounts = Record<ManagerTeamListStatusFilter, number>
 
 export const MANAGER_TEAM_QUEUE_LABELS: Record<ManagerTeamQueue, string> = {
-  with_employee: 'With employee',
-  manager_action: 'Your review',
-  acknowledgement: 'Acknowledgement',
+  with_employee: 'With Employee',
+  manager_action: 'Your Review',
+  acknowledgement: 'Acknowledgment',
   complete: 'Complete',
 }
 

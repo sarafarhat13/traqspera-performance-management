@@ -72,7 +72,7 @@ function readOnlyReviewNote(review: PerformanceReview): string {
         ? `Completed ${formatDate(completedAt)}. This review is read only.`
         : 'This review is complete and read only.'
     case 'acknowledgement_pending':
-      return 'Your feedback was submitted and is awaiting employee acknowledgement. This review is read only.'
+      return 'Your feedback was submitted and is awaiting employee acknowledgment. This review is read only.'
     case 'not_started':
     case 'self_eval_pending':
       return "This review is still with the employee. You can add your feedback once it's ready for your review."
@@ -122,7 +122,7 @@ function ReadOnlyReviewCard({
             />
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div className="flex flex-col gap-1">
-                <ModusWcTypography hierarchy="p" size="xs" weight="semibold" customClass="!m-0" label="Employee response" />
+                <ModusWcTypography hierarchy="p" size="xs" weight="semibold" customClass="!m-0" label="Employee Response" />
                 <ModusWcTextarea
                   rows={3}
                   readonly
@@ -132,7 +132,7 @@ function ReadOnlyReviewCard({
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <ModusWcTypography hierarchy="p" size="xs" weight="semibold" customClass="!m-0" label="Manager feedback" />
+                <ModusWcTypography hierarchy="p" size="xs" weight="semibold" customClass="!m-0" label="Manager Feedback" />
                 <ModusWcTextarea
                   rows={3}
                   readonly
@@ -165,7 +165,7 @@ function ReadOnlyReviewCard({
             <SubmittedSupportingDocuments
               documents={managerDocuments}
               ownerName={managerName}
-              heading="Manager supporting documents"
+              heading="Manager Supporting Documents"
               attachedWith="their review"
             />
           </>
@@ -176,8 +176,8 @@ function ReadOnlyReviewCard({
             <SubmittedSupportingDocuments
               documents={acknowledgementDocuments}
               ownerName={employeeName}
-              heading="Acknowledgement documents"
-              attachedWith="their acknowledgement"
+              heading="Acknowledgment Documents"
+              attachedWith="their acknowledgment"
             />
           </>
         ) : null}
@@ -360,7 +360,7 @@ export function ManagerReviewForm() {
     : false
   const employeeName = employee?.name ?? 'the employee'
   const submitConfirmMessage = sendsToAcknowledgement
-    ? `Submit your review for ${employeeName}? It will be sent to them for acknowledgement, and you won't be able to edit it after submitting.`
+    ? `Submit your review for ${employeeName}? It will be sent to them for acknowledgment, and you won't be able to edit it after submitting.`
     : `Submit your review for ${employeeName}? You won't be able to edit it after submitting.`
 
   const confirmSubmit = () => {
@@ -437,7 +437,7 @@ export function ManagerReviewForm() {
                 {template.questions.map((q, index) => (
                   <div key={q.id} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                     <div className="flex flex-col gap-2 rounded-lg bg-[var(--modus-wc-color-base-100)] p-3">
-                      <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Employee response" />
+                      <ModusWcTypography hierarchy="p" size="xs" weight="semibold" label="Employee Response" />
                       <ModusWcTypography hierarchy="p" size="sm" weight="semibold" label={q.label} />
                       <ModusWcTypography
                         hierarchy="p"
@@ -521,7 +521,7 @@ export function ManagerReviewForm() {
                     disabled={draftSaveState === 'saving'}
                     onButtonClick={handleSaveDraft}
                   >
-                    Save draft
+                    Save Draft
                   </ModusWcButton>
                   <ModusWcButton
                     variant="filled"
@@ -530,7 +530,7 @@ export function ManagerReviewForm() {
                     onButtonClick={() => setSubmitConfirmOpen(true)}
                   >
                     <ModusWcIcon name="paper_plane" size="xs" decorative />
-                    Submit review
+                    Submit Review
                   </ModusWcButton>
                 </div>
               </div>
@@ -601,7 +601,7 @@ export function ManagerReviewForm() {
         showClose
         aria-label="Submit review"
       >
-        <span slot="header">Submit review</span>
+        <span slot="header">Submit Review</span>
         <div slot="content">
           <ModusWcTypography hierarchy="p" size="sm" label={submitConfirmMessage} />
         </div>

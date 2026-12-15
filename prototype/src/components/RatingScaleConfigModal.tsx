@@ -46,7 +46,7 @@ export function RatingScaleConfigModal({
       showClose
       aria-label="Customize performance rating scale"
     >
-      <span slot="header">Customize performance rating</span>
+      <span slot="header">Customize Performance Rating</span>
       <div slot="content" className="flex max-h-[70vh] flex-col overflow-y-auto">
         <RatingScaleConfigEditor ratingScale={draft} onChange={setDraft} />
       </div>
@@ -61,7 +61,7 @@ export function RatingScaleConfigModal({
           disabled={!canSave}
           onButtonClick={handleSave}
         >
-          Save rating scale
+          Save Rating Scale
         </ModusWcButton>
       </div>
     </ModusWcModal>

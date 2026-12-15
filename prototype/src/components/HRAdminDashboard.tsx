@@ -107,7 +107,7 @@ export function HRAdminDashboard() {
     () => [
       {
         id: 'name',
-        header: 'Cycle',
+        header: 'Review Cycle',
         accessor: 'name',
         sortable: true,
         cellRenderer: (value: unknown, row: unknown) => {
@@ -175,8 +175,8 @@ export function HRAdminDashboard() {
   return (
     <TraqsperaPageBody>
       <TraqsperaPageHeader
-        title="Performance dashboard"
-        subtitle="Monitor review cycles and track employee completion."
+        title="Review Cycles"
+        subtitle="Create review cycles and track progress."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <ModusWcButton
@@ -185,7 +185,7 @@ export function HRAdminDashboard() {
               size="sm"
               onButtonClick={() => setView('review_groups')}
             >
-              Review groups
+              Review Groups
             </ModusWcButton>
             <ModusWcButton
               variant="outlined"
@@ -202,7 +202,7 @@ export function HRAdminDashboard() {
               onButtonClick={() => setView('launch_cycle_wizard')}
             >
               <ModusWcIcon name="add" size="xs" decorative />
-              Launch cycle
+              Create Cycle
             </ModusWcButton>
           </div>
         }
@@ -243,7 +243,7 @@ export function HRAdminDashboard() {
               {activeFilterCount > 0 && (
                 <div className="mt-3">
                   <ModusWcButton variant="outlined" color="tertiary" size="sm" onButtonClick={clearFilters}>
-                    Clear filters
+                    Clear Filters
                   </ModusWcButton>
                 </div>
               )}

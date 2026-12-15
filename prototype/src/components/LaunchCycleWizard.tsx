@@ -583,16 +583,16 @@ export function LaunchCycleWizard() {
   const participantStatusLabel = useMemo(() => {
     const employeePart =
       derivedParticipantIds.length === 1
-        ? '1 employee selected'
-        : `${derivedParticipantIds.length} employees selected`
+        ? '1 Employee Selected'
+        : `${derivedParticipantIds.length} Employees Selected`
     const reviewerPart =
       cycleParticipantSummary.attentionCount === 0
         ? derivedParticipantIds.length === 0
-          ? 'No reviewer assignments yet'
-          : 'All reviewers assigned'
+          ? 'No Reviewer Assignments Yet'
+          : 'All Reviewers Assigned'
         : cycleParticipantSummary.attentionCount === 1
-          ? '1 needs reviewer'
-          : `${cycleParticipantSummary.attentionCount} need reviewer`
+          ? '1 Needs Reviewer'
+          : `${cycleParticipantSummary.attentionCount} Need Reviewer`
     return `${employeePart} · ${reviewerPart}`
   }, [derivedParticipantIds.length, cycleParticipantSummary.attentionCount])
 
@@ -1014,7 +1014,7 @@ export function LaunchCycleWizard() {
                   hierarchy="h4"
                   size="sm"
                   weight="semibold"
-                  label="Employees in this review"
+                  label="Employees in This Review"
                 />
                 <PerformanceDataTable
                   key={addedEmployeeTableKey}

@@ -76,7 +76,7 @@ export function ReviewCycleCompleteModal({
       showClose
       aria-label="Complete review cycle"
     >
-      <span slot="header">Complete cycle</span>
+      <span slot="header">Complete Cycle</span>
       <div slot="content" className="flex flex-col gap-3">
         <ModusWcTypography
           hierarchy="p"

@@ -207,7 +207,7 @@ export function WorkflowStepConfig({
           size="sm"
           weight="semibold"
           customClass="!m-0"
-          label="Employee and manager kickoff"
+          label="Employee and Manager Kickoff"
         />
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-4">
           <ModusWcRadio

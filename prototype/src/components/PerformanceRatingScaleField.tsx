@@ -1,4 +1,8 @@
-import { ModusWcRating, ModusWcTypography } from '@trimble-oss/moduswebcomponents-react'
+import {
+  ModusWcInputFeedback,
+  ModusWcRating,
+  ModusWcTypography,
+} from '@trimble-oss/moduswebcomponents-react'
 import type { RatingScaleConfig } from '../types'
 
 export function ReadOnlyRatingField({
@@ -61,12 +65,14 @@ type PerformanceRatingScaleFieldProps = {
   ratingScale: RatingScaleConfig
   value: number
   onChange: (value: number) => void
+  error?: string
 }
 
 export function PerformanceRatingScaleField({
   ratingScale,
   value,
   onChange,
+  error,
 }: PerformanceRatingScaleFieldProps) {
   const count = ratingScale.max - ratingScale.min + 1
   const selectedLabel =
@@ -75,20 +81,24 @@ export function PerformanceRatingScaleField({
       : undefined
 
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-[var(--modus-wc-color-base-200)] bg-[var(--modus-wc-color-base-page)] p-4">
+    <div
+      className={`flex flex-col gap-3 rounded-lg border border-[var(--modus-wc-color-base-200)] bg-[var(--modus-wc-color-base-page)] p-4${
+        error ? ' tq-rating-field--invalid' : ''
+      }`}
+    >
       <div className="flex flex-col gap-1">
         <ModusWcTypography
           hierarchy="p"
           size="sm"
           weight="semibold"
           customClass="!m-0"
-          label="Overall performance rating (optional)"
+          label="Overall Performance Rating *"
         />
         <ModusWcTypography
           hierarchy="p"
           size="xs"
           customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
-          label={`Optional — select a rating from ${ratingScale.min} (${ratingScale.labels[0]}) to ${ratingScale.max} (${ratingScale.labels[ratingScale.labels.length - 1]}), or leave unset.`}
+          label={`Select a rating from ${ratingScale.min} (${ratingScale.labels[0]}) to ${ratingScale.max} (${ratingScale.labels[ratingScale.labels.length - 1]}).`}
         />
       </div>
 
@@ -98,11 +108,15 @@ export function PerformanceRatingScaleField({
         value={value}
         size="md"
         aria-label="Overall performance rating"
+        aria-required="true"
+        aria-invalid={error ? 'true' : undefined}
         getAriaLabelText={(ratingValue) =>
           ratingScale.labels[ratingValue - ratingScale.min] ?? `Rating ${ratingValue}`
         }
         onRatingChange={(e: CustomEvent<{ newRating: number }>) => onChange(e.detail.newRating)}
       />
+
+      {error ? <ModusWcInputFeedback level="error" message={error} size="md" /> : null}
 
       {selectedLabel && (
         <ModusWcTypography

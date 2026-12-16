@@ -243,7 +243,7 @@ export function WorkflowStepConfig({
             hierarchy="p"
             size="sm"
             customClass="!m-0 text-[var(--modus-wc-color-base-content-low-contrast)]"
-            label="Drag Self-Evaluation and Manager Evaluation to reorder them. Employee Acknowledgment stays fixed at the end. Optional manager rating is configured under Manager Evaluation."
+            label="Drag Self-Evaluation and Manager Evaluation to reorder them. Employee Acknowledgment stays fixed at the end. Manager rating is configured under Manager Evaluation."
           />
         </div>
       ) : (

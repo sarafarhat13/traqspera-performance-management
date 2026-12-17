@@ -64,6 +64,9 @@ const TEMPLATE_PREVIEW_MODAL_ID = 'launch-wizard-template-preview'
 const PARTICIPANT_SUMMARY_DETAIL_MODAL_ID = 'launch-wizard-participant-summary-detail'
 const PARTICIPANT_REMOVED_TOAST_MS = 6000
 function describeRemovedEmployees(names: string[]): string {
+  if (names.length === 0) {
+    return 'No inactive, terminated, or deceased employees were found, so all participants were copied. Due dates have been cleared.'
+  }
   const shown = names.slice(0, 3).join(', ')
   const more = names.length > 3 ? ` and ${names.length - 3} more` : ''
   const subject = names.length === 1 ? '1 employee was' : `${names.length} employees were`

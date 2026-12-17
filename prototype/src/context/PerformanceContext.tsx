@@ -534,8 +534,7 @@ export function PerformanceProvider({
         reviews: reviewsForCycleLaunch(copy, s.reviews, s.people, copy.reviewerAssignments),
         view: 'launch_cycle_wizard',
         editingCycleId: copy.id,
-        cycleDuplicateNotice:
-          removedEmployeeNames.length > 0 ? { cycleId: copy.id, removedEmployeeNames } : null,
+        cycleDuplicateNotice: { cycleId: copy.id, removedEmployeeNames },
       }
     })
   }, [])

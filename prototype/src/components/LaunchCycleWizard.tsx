@@ -48,6 +48,7 @@ import {
   defaultReviewerAssignment,
   buildManagerOptions,
   isReviewerAssignmentValid,
+  isPersonAvailable,
   isSupervisorAssignmentMissing,
   resolveEffectiveSupervisorId,
 } from '../utils/reviewer'
@@ -62,6 +63,12 @@ import { useModusDialog } from '../utils/useModusDialog'
 const TEMPLATE_PREVIEW_MODAL_ID = 'launch-wizard-template-preview'
 const PARTICIPANT_SUMMARY_DETAIL_MODAL_ID = 'launch-wizard-participant-summary-detail'
 const PARTICIPANT_REMOVED_TOAST_MS = 6000
+function describeRemovedEmployees(names: string[]): string {
+  const shown = names.slice(0, 3).join(', ')
+  const more = names.length > 3 ? ` and ${names.length - 3} more` : ''
+  const subject = names.length === 1 ? '1 employee was' : `${names.length} employees were`
+  return `${subject} removed from this copy because they are inactive, terminated, or deceased: ${shown}${more}.`
+}
 const PUBLISH_CONFIRM_MODAL_ID = 'launch-wizard-publish-confirm'
 
 const WIZARD_STEPS = [
@@ -94,7 +101,9 @@ type SummaryModalView = 'selected' | 'attention' | null
 function supervisorLabelForEmployee(
   person: { supervisorId?: string },
   getPerson: (id: string) => Person | undefined,
+  assignment?: EmployeeReviewerAssignment,
 ): string {
+  if (assignment?.reviewerUnavailable) return 'Not on file'
   const supervisorId = person.supervisorId?.trim()
   const supervisorPerson = supervisorId ? getPerson(supervisorId) : undefined
   return supervisorPerson
@@ -248,6 +257,7 @@ export function LaunchCycleWizard() {
     getTemplate,
     getPerson,
     selectCycle,
+    clearCycleDuplicateNotice,
   } = usePerformance()
 
   const [draftCycle] = useState(() =>
@@ -255,6 +265,15 @@ export function LaunchCycleWizard() {
       ? state.cycles.find((c) => c.id === state.editingCycleId && c.status === 'draft')
       : undefined,
   )
+  const [duplicateNotice, setDuplicateNotice] = useState(() =>
+    draftCycle && state.cycleDuplicateNotice?.cycleId === draftCycle.id
+      ? state.cycleDuplicateNotice
+      : null,
+  )
+
+  useEffect(() => {
+    clearCycleDuplicateNotice()
+  }, [clearCycleDuplicateNotice])
   const [stepIndex, setStepIndex] = useState(0)
   const [cycleName, setCycleName] = useState(draftCycle?.name ?? '')
   const [cycleDescription, setCycleDescription] = useState(draftCycle?.description ?? '')
@@ -324,13 +343,13 @@ export function LaunchCycleWizard() {
   }, [removedParticipantToast])
 
   const employeePool = useMemo(
-    () => state.people.filter((p) => p.role === 'employee'),
+    () => state.people.filter((p) => p.role === 'employee' && isPersonAvailable(p)),
     [state.people],
   )
 
   const derivedParticipantIds = useMemo(
-    () => individualEmployeeIds,
-    [individualEmployeeIds],
+    () => individualEmployeeIds.filter((id) => isPersonAvailable(getPerson(id))),
+    [individualEmployeeIds, getPerson],
   )
 
   const getEffectiveAssignment = useCallback(
@@ -444,7 +463,7 @@ export function LaunchCycleWizard() {
       participants.push({
         id,
         name: formatEmployeeNameWithCode(person.name, person.id),
-        supervisorLabel: supervisorLabelForEmployee(person, getPerson),
+        supervisorLabel: supervisorLabelForEmployee(person, getPerson, getEffectiveAssignment(id)),
         assignmentValid: isReviewerAssignmentValid(getEffectiveAssignment(id), person),
       })
     }
@@ -500,7 +519,9 @@ export function LaunchCycleWizard() {
             title: person.title,
             department: person.department,
             reviewerType: assignment.type,
-            noSupervisorOnFile: isSupervisorAssignmentMissing(person, defaultReviewerAssignment()),
+            noSupervisorOnFile:
+              Boolean(assignment.reviewerUnavailable) ||
+              isSupervisorAssignmentMissing(person, defaultReviewerAssignment()),
           }
         })
         .sort((a, b) => {
@@ -703,7 +724,7 @@ export function LaunchCycleWizard() {
       allowEmptyTemplate: stepIndex === 0,
     })
     if (!cycleInput) return
-    saveCycleDraft(cycleInput, {
+    saveCycleDraft({ ...cycleInput, dueDate: computeCycleDueDateFromWorkflow(workflow, '') }, {
       reviewerAssignments: reviewerAssignmentsForLaunch,
       existingCycleId: draftCycle?.id,
     })
@@ -766,6 +787,17 @@ export function LaunchCycleWizard() {
             />
           </div>
         </ModusWcCard>
+
+        {duplicateNotice && stepIndex === 0 ? (
+          <ModusWcAlert
+            variant="info"
+            role="status"
+            dismissible
+            alertTitle="Cycle duplicated"
+            alertDescription={describeRemovedEmployees(duplicateNotice.removedEmployeeNames)}
+            onDismissClick={() => setDuplicateNotice(null)}
+          />
+        ) : null}
 
         {stepIndex === 0 && (
           <ModusWcCard bordered padding="compact" customClass={LAUNCH_WIZARD_CARD}>

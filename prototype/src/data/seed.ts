@@ -1,4 +1,5 @@
 import type {
+  EmploymentStatus,
   Person,
   PerformanceReview,
   Question,
@@ -614,6 +615,15 @@ const SEED_PEOPLE_BASE: Omit<Person, 'union' | 'wageCode'>[] = [
     costCenter: 'CC-100',
     title: 'Field Operations Supervisor',
   },
+  {
+    id: 'sup-2',
+    name: 'Paul Gibson',
+    role: 'manager',
+    department: 'Operations',
+    costCenter: 'CC-100',
+    title: 'Yard Supervisor',
+    employmentStatus: 'terminated',
+  },
   // Operations — Mike Chen
   {
     id: 'emp-1',
@@ -809,6 +819,17 @@ function defaultSupervisorId(person: Omit<Person, 'union' | 'wageCode'>): string
   return 'mgr-1'
 }
 
+/** Participants of the 2025 Annual Review who are no longer active — dropped when the cycle is duplicated. */
+const DEMO_EMPLOYMENT_STATUS: Partial<Record<string, EmploymentStatus>> = {
+  'emp-46': 'inactive',
+  'emp-47': 'terminated',
+  'emp-48': 'deceased',
+}
+
+/** Terminated supervisor; duplicating a cycle resets these employees to "no supervisor". */
+const DEMO_UNAVAILABLE_SUPERVISOR_ID = 'sup-2'
+const DEMO_UNAVAILABLE_SUPERVISOR_EMPLOYEE_IDS = ['emp-44', 'emp-45']
+
 export const seedPeople: Person[] = SEED_PEOPLE_BASE.map((person) => {
   const union = assignPersonUnion(person)
   return {
@@ -819,9 +840,15 @@ export const seedPeople: Person[] = SEED_PEOPLE_BASE.map((person) => {
       person.supervisorId ??
       (person.role === 'employee' ? defaultSupervisorId(person) : undefined),
   }
-}).map((person) =>
-  person.id === 'emp-56' ? { ...person, supervisorId: undefined } : person,
-)
+})
+  .map((person) => (person.id === 'emp-56' ? { ...person, supervisorId: undefined } : person))
+  .map((person) => {
+    const employmentStatus = DEMO_EMPLOYMENT_STATUS[person.id]
+    const withStatus = employmentStatus ? { ...person, employmentStatus } : person
+    return DEMO_UNAVAILABLE_SUPERVISOR_EMPLOYEE_IDS.includes(person.id)
+      ? { ...withStatus, supervisorId: DEMO_UNAVAILABLE_SUPERVISOR_ID }
+      : withStatus
+  })
 
 /** Employee with no supervisor on file — used in launch-cycle participant demos. */
 export const DEMO_EMPLOYEE_NO_SUPERVISOR_ID = 'emp-56'

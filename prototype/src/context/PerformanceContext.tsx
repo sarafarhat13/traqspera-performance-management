@@ -69,10 +69,11 @@ import {
   normalizeTemplateLifecycle,
   syncPublishedTemplatesFromCycles,
 } from '../utils/templateLifecycle'
+import { buildDuplicatedCycle } from '../utils/cycleDuplicate'
 
 const STORAGE_KEY = 'traqspera-performance-management-v3'
 /** Bump when bundled seed cycles/reviews change so stale localStorage is refreshed. */
-const SEED_VERSION = 38
+const SEED_VERSION = 40
 
 const UNASSIGNED_DEMO_ID_SET = new Set<string>(UNASSIGNED_DEMO_EMPLOYEE_IDS)
 
@@ -385,6 +386,9 @@ interface PerformanceContextValue {
   addEmployeesToCycle: (cycleId: string, employeeIds: string[]) => void
   /** Reopen a draft cycle in the launch wizard. */
   openCycleDraft: (cycleId: string) => void
+  /** Create a draft copy of any cycle and open it in the launch wizard. */
+  duplicateCycle: (cycleId: string) => void
+  clearCycleDuplicateNotice: () => void
   /** Returns the id of the launched cycle. */
   launchCycle: (
     cycle: Omit<ReviewCycle, 'id' | 'status'>,
@@ -473,6 +477,7 @@ export function PerformanceProvider({
     reviews: initialReviews,
     people: bootstrap?.people ?? seedPeople,
     templateSaveNotice: null,
+    cycleDuplicateNotice: null,
   }))
 
   useEffect(() => {
@@ -512,6 +517,31 @@ export function PerformanceProvider({
 
   const openCycleDraft = useCallback((cycleId: string) => {
     setState((s) => ({ ...s, view: 'launch_cycle_wizard', editingCycleId: cycleId }))
+  }, [])
+
+  const duplicateCycle = useCallback((cycleId: string) => {
+    setState((s) => {
+      const source = s.cycles.find((cycle) => cycle.id === cycleId)
+      if (!source) return s
+      const copy = buildDuplicatedCycle(source, s.people, s.reviews, templateActorName(s))
+      const keptIds = new Set(copy.employeeIds)
+      const removedEmployeeNames = source.employeeIds
+        .filter((id) => !keptIds.has(id))
+        .map((id) => s.people.find((p) => p.id === id)?.name ?? id)
+      return {
+        ...s,
+        cycles: [...s.cycles, copy],
+        reviews: reviewsForCycleLaunch(copy, s.reviews, s.people, copy.reviewerAssignments),
+        view: 'launch_cycle_wizard',
+        editingCycleId: copy.id,
+        cycleDuplicateNotice:
+          removedEmployeeNames.length > 0 ? { cycleId: copy.id, removedEmployeeNames } : null,
+      }
+    })
+  }, [])
+
+  const clearCycleDuplicateNotice = useCallback(() => {
+    setState((s) => (s.cycleDuplicateNotice ? { ...s, cycleDuplicateNotice: null } : s))
   }, [])
 
   const applyRouteState = useCallback((route: PerformanceRouteState) => {
@@ -1208,6 +1238,8 @@ export function PerformanceProvider({
       addEmployeesToReviewGroup,
       addEmployeesToCycle,
       openCycleDraft,
+      duplicateCycle,
+      clearCycleDuplicateNotice,
       launchCycle,
       saveCycleDraft,
       updateCycle,
@@ -1251,6 +1283,8 @@ export function PerformanceProvider({
       addEmployeesToReviewGroup,
       addEmployeesToCycle,
       openCycleDraft,
+      duplicateCycle,
+      clearCycleDuplicateNotice,
       launchCycle,
       saveCycleDraft,
       updateCycle,

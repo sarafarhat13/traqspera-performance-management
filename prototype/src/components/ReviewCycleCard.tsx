@@ -26,6 +26,7 @@ interface ReviewCycleCardProps {
   onViewDetails: () => void
   /** Shown instead of View details while the cycle is a draft. */
   onEditDraft?: () => void
+  onDuplicate?: () => void
 }
 
 function StatusMetric({
@@ -51,6 +52,7 @@ export function ReviewCycleCard({
   templateDescription,
   onViewDetails,
   onEditDraft,
+  onDuplicate,
 }: ReviewCycleCardProps) {
   const isEditableDraft = cycle.status === 'draft' && Boolean(onEditDraft)
   const [completeModalOpen, setCompleteModalOpen] = useState(false)
@@ -87,6 +89,17 @@ export function ReviewCycleCard({
             />
           </div>
           <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+            <ModusWcButton
+              variant="borderless"
+              color="tertiary"
+              size="sm"
+              hidden={!onDuplicate}
+              aria-label={`Duplicate review cycle ${cycle.name}`}
+              onButtonClick={onDuplicate}
+            >
+              <ModusWcIcon name="file_copy" size="xs" decorative />
+              Duplicate
+            </ModusWcButton>
             {isEditableDraft ? (
               <ModusWcButton
                 key="edit-draft"

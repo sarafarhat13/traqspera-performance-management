@@ -11,9 +11,14 @@ export const REVIEWER_TYPE_OPTIONS: { label: string; value: ReviewerRoleType }[]
   { label: 'Custom (select manager)', value: 'custom' },
 ]
 
+export function isPersonAvailable(person: Person | undefined): boolean {
+  if (!person) return false
+  return (person.employmentStatus ?? 'active') === 'active'
+}
+
 export function buildManagerOptions(people: Person[]): { label: string; value: string }[] {
   return people
-    .filter((person) => person.role === 'manager')
+    .filter((person) => person.role === 'manager' && isPersonAvailable(person))
     .map((person) => ({ label: person.name, value: person.id }))
     .sort((a, b) => a.label.localeCompare(b.label))
 }
@@ -26,7 +31,7 @@ export function resolveEffectiveSupervisorId(
   person: Person | undefined,
   assignment: EmployeeReviewerAssignment,
 ): string | undefined {
-  if (assignment.type !== 'supervisor') return undefined
+  if (assignment.type !== 'supervisor' || assignment.reviewerUnavailable) return undefined
   const override = assignment.supervisorId?.trim()
   if (override) return override
   const fromRecord = person?.supervisorId?.trim()
@@ -38,6 +43,7 @@ export function isSupervisorAssignmentMissing(
   assignment: EmployeeReviewerAssignment,
 ): boolean {
   if (assignment.type !== 'supervisor') return false
+  if (assignment.reviewerUnavailable) return true
   return !resolveEffectiveSupervisorId(person, assignment)
 }
 

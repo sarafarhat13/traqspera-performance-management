@@ -147,7 +147,8 @@ export function formatLongDate(iso: string): string {
 
 export function formatReviewPeriod(startDate: string, endDate: string): string {
   const startLabel = startDate ? formatDate(startDate) : '—'
-  return `${startLabel} – ${formatDate(endDate)}`
+  const endLabel = endDate ? formatDate(endDate) : '—'
+  return `${startLabel} – ${endLabel}`
 }
 
 export function isReviewDateRangeValid(startDate: string, endDate: string): boolean {

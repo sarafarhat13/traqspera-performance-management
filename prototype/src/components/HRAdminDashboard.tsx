@@ -43,6 +43,7 @@ export function HRAdminDashboard() {
     setView,
     selectCycle,
     openCycleDraft,
+    duplicateCycle,
     getTemplate,
     getPerson,
   } = usePerformance()
@@ -94,7 +95,9 @@ export function HRAdminDashboard() {
           startDate: getCycleDisplayStartDate(cycle)
             ? formatDate(getCycleDisplayStartDate(cycle))
             : '—',
-          dueDate: formatDate(getCycleDisplayEndDate(cycle)),
+          dueDate: getCycleDisplayEndDate(cycle)
+            ? formatDate(getCycleDisplayEndDate(cycle))
+            : '—',
           employees: String(stats.totalEmployees),
           reviewers: cycleReviewersSummary(cycle.id, state.reviews, getPerson),
           progress: `${stats.percentComplete}%`,
@@ -154,11 +157,16 @@ export function HRAdminDashboard() {
               : createTableIconActionButton(`View details for ${record.name}`, 'visibility_on', () =>
                   openCycle(cycleId),
                 )
-          return createTableActionGroup([action], true)
+          const duplicate = createTableIconActionButton(
+            `Duplicate review cycle ${record.name}`,
+            'file_copy',
+            () => duplicateCycle(cycleId),
+          )
+          return createTableActionGroup([action, duplicate], true)
         },
       },
     ],
-    [openCycle, openCycleDraft],
+    [openCycle, openCycleDraft, duplicateCycle],
   )
 
   const updateFilters = useCallback((patch: Partial<DashboardFilters>) => {
@@ -257,6 +265,7 @@ export function HRAdminDashboard() {
                 templateDescription={getTemplate(cycle.templateId)?.description}
                 onViewDetails={() => openCycle(cycle.id)}
                 onEditDraft={() => openCycleDraft(cycle.id)}
+                onDuplicate={() => duplicateCycle(cycle.id)}
               />
             ))}
           </div>

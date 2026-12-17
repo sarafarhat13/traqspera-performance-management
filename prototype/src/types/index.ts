@@ -145,7 +145,11 @@ export interface EmployeeReviewerAssignment {
   customManagerId?: string
   /** Cycle-specific supervisor when type is `supervisor` (falls back to employee record) */
   supervisorId?: string
+  /** Prior reviewer is no longer available (e.g. after duplicating a cycle); treated as no supervisor. */
+  reviewerUnavailable?: boolean
 }
+
+export type EmploymentStatus = 'active' | 'inactive' | 'terminated' | 'deceased'
 
 export interface Person {
   id: string
@@ -161,6 +165,8 @@ export interface Person {
   managerId?: string
   /** Field / department supervisor */
   supervisorId?: string
+  /** Defaults to `active` when omitted. */
+  employmentStatus?: EmploymentStatus
 }
 
 export interface SupportingDocumentAttachment {
@@ -242,6 +248,13 @@ export interface AppState {
   people: Person[]
   /** One-shot message after saving a published template (not persisted). */
   templateSaveNotice: string | null
+  /** One-shot notice for the launch wizard after duplicating a cycle (not persisted). */
+  cycleDuplicateNotice: CycleDuplicateNotice | null
+}
+
+export interface CycleDuplicateNotice {
+  cycleId: string
+  removedEmployeeNames: string[]
 }
 
 export const PUSH_LAYOUT_MIN_PX = 1024

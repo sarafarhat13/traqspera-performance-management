@@ -512,6 +512,22 @@ export function ManagerReviewForm() {
                     </div>
                   </div>
                 ))}
+                {includesRatingScale && ratingScale ? (
+                  <>
+                    <ModusWcDivider />
+                    <div data-invalid={showValidation && ratingMissing ? 'true' : undefined}>
+                      <PerformanceRatingScaleField
+                        ratingScale={ratingScale}
+                        value={overallRating}
+                        error={showValidation && ratingMissing ? 'Overall rating is required.' : undefined}
+                        onChange={(value) => {
+                          markDirty()
+                          setOverallRating(value)
+                        }}
+                      />
+                    </div>
+                  </>
+                ) : null}
                 {employeeSupportingDocuments.length > 0 ? (
                   <>
                     <ModusWcDivider />
@@ -531,22 +547,6 @@ export function ManagerReviewForm() {
                         setSupportingDocuments(next)
                       }}
                     />
-                  </>
-                ) : null}
-                {includesRatingScale && ratingScale ? (
-                  <>
-                    <ModusWcDivider />
-                    <div data-invalid={showValidation && ratingMissing ? 'true' : undefined}>
-                      <PerformanceRatingScaleField
-                        ratingScale={ratingScale}
-                        value={overallRating}
-                        error={showValidation && ratingMissing ? 'Overall rating is required.' : undefined}
-                        onChange={(value) => {
-                          markDirty()
-                          setOverallRating(value)
-                        }}
-                      />
-                    </div>
                   </>
                 ) : null}
               </div>
